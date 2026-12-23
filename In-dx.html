@@ -199,15 +199,6 @@
       cursor: pointer;
     }
 
-    @media (max-width: 520px) {
-      .header-right {
-        gap: 9px;
-      }
-
-      .header-mark {
-        font-size: 9px;
-      }
-    }
     main {
       flex: 1;
       display: grid;
@@ -256,7 +247,7 @@
     }
     .settings {
       width: min(100%, 440px);
-      margin: 48px auto 0;
+      margin: 34px auto 0;
       padding: 25px 26px 24px;
       border: 1px solid var(--line);
       background: rgba(17,16,14,.72);
@@ -275,7 +266,7 @@
     }
     .mode-option {
       width: 100%;
-      padding: 14px 15px;
+      padding: 12px 15px;
       border: 1px solid #302719;
       background: #0c0b09;
       color: #8F8066;
@@ -314,7 +305,7 @@
       display: block;
       width: min(100%, 440px);
       min-height: 58px;
-      margin: 25px auto 0;
+      margin: 18px auto 0;
       border: 1px solid var(--orange);
       background: var(--orange);
       color: #171108;
@@ -461,39 +452,124 @@
     }
 
     .review { width: 100%; }
-    .review-head {text-align: center;margin-bottom: 12px;}
+    .review-head { text-align: center; margin-bottom: 12px; }
     .review-title { margin: 12px 0; color: var(--orange); font-size: clamp(34px, 8vw, 54px); font-weight: 500; }
-    .review-card {border: 1px solid var(--line);background: rgba(17,16,14,.8);padding: 14px;margin: 8px 0;}
+    .review-card { border: 1px solid var(--line); background: rgba(17,16,14,.8); padding: 14px; margin: 8px 0; }
     .review-card .answer-label { margin-bottom: 14px; }
-    .review-math { min-height: 35px; overflow-x: auto; text-align: center; color: var(--text); font-size: 18px; }
+    .review-math { min-height: 35px; overflow: visible; text-align: center; color: var(--text); font-size: 18px; }
     .review-steps { border: 1px solid #302719; background: #0c0b09; margin: 14px 0; }
     .review-steps summary { padding: 16px 18px; color: var(--orange-bright); cursor: pointer; letter-spacing: .12em; font-size: 12px; }
-    .review-step-body {padding: 0 18px 18px;color: var(--text);line-height: 1.7;overflow-x: auto;overflow-y: visible;}
-    .review-steps {max-height: none;overflow: visible;}
+    .review-step-body { padding: 0 18px 18px; color: var(--text); line-height: 1.7; overflow-x: auto; overflow-y: visible; }
     .review-step { padding: 7px 0; border-top: 1px solid rgba(56,43,24,.55); }
     .review-step:first-child { border-top: 0; }
     .review-note { color: var(--muted); font-size: 11px; line-height: 1.9; text-align: center; }
-    .secondary {
-      display:block; width:min(100%,440px); min-height:52px; margin:12px auto 0;
-      border:1px solid var(--orange-dim); background:transparent; color:var(--orange-bright);
-      letter-spacing:.16em; cursor:pointer;
-    }
+    .secondary { display: block; width: min(100%, 440px); min-height: 52px; margin: 12px auto 0; border: 1px solid var(--orange-dim); background: transparent; color: var(--orange-bright); letter-spacing: .16em; cursor: pointer; }
     .secondary:hover { background:rgba(235,170,54,.07); }
-    .course-options { margin-top: 24px; padding-top: 22px; border-top: 1px solid rgba(56,43,24,.7); }
-    .course-option.selected { border-color: var(--orange-dim); color: var(--orange-bright); background: rgba(235,170,54,.07); box-shadow: inset 2px 0 0 var(--orange); }
-    .course-progress { margin: 0px 0 18px; color: var(--muted); font-size: 11px; text-align: center; letter-spacing: .16em; }
-    .result-actions { margin-top: 20px; }
-    @media (max-width:520px) { .review-card { padding:15px; } .review-step-body { padding:0 12px 14px; } }
-
-    @media (max-width: 520px) {
-      .app { width: min(100% - 28px, 760px); }
-      header { padding-top: 20px; }
-      main { padding: 36px 0 48px; }
-      .settings { margin-top: 38px; padding: 21px 18px; }
-      .answer-panel { padding: 15px; }
-      .timer { font-size: 31px; }
+    .course-options { margin-top: 0; }
+    .question-picker {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(3px);
     }
-    
+
+    .question-picker[hidden] {
+      display: none;
+    }
+
+    .question-picker-window {
+      width: min(100%, 390px);
+      padding: 34px 28px 18px;
+      border: 1px solid var(--orange-dim);
+      background: #11100e;
+      box-shadow: 0 15px 50px rgba(0,0,0,.65);
+      animation: appear .2s ease both;
+    }
+
+    .question-picker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    #question-picker-close {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 25px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    #question-picker-close:hover {
+      color: var(--orange-bright);
+    }
+
+    .question-preview {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 70px;
+      min-height: 70px;
+      max-height: 70px;
+      box-sizing: border-box;
+      margin-top: 8px;
+      margin-bottom: 0;
+      padding: 12px 8px;
+      overflow: hidden;
+      border-top: 1px solid rgba(167,122,50,.25);
+      border-bottom: 1px solid rgba(167,122,50,.25);
+      color: var(--orange-bright);
+      font-size: 20px;
+      opacity: .58;
+      filter: blur(.35px);
+      text-shadow: 0 0 12px rgba(235,170,54,.35);
+    }
+
+    .question-preview.active { animation: previewAppear .3s ease both; }
+
+    @keyframes previewAppear {
+      from {
+        opacity: 0;
+        filter: blur(4px);
+      }
+      to {
+        opacity: .58;
+        filter: blur(.35px);
+      }
+    }
+
+    .question-picker-label { margin: 0 0 12px; color: var(--muted); font-size: 10px; letter-spacing: .14em; }
+    .question-number-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .question-number-button { min-height: 42px; border: 1px solid #302719; background: #0c0b09; color: #8F8066; font-size: 13px; cursor: pointer; transition: .2s ease; }
+    .question-number-button:hover { border-color: var(--orange-dim); color: var(--orange-bright); }
+    .question-number-button.selected { border-color: var(--orange); background: rgba(235,170,54,.12); color: var(--orange-bright); box-shadow: inset 0 -2px 0 var(--orange); }
+    body.start-view { overflow: hidden; }
+    body.start-view .app { height: 100vh; height: 100svh; min-height: 0; }
+    body.start-view main { min-height: 0; overflow: hidden; padding: 12px 0; }
+    body.start-view .settings { margin-top: 28px; }
+    body.start-view .title-rule { margin-top: 22px; margin-bottom: 20px; }
+    @media (max-height: 700px) { body.start-view .title { font-size: clamp(48px, 9vw, 70px); }
+      body.start-view .settings { margin-top: 18px; padding: 16px 20px; }
+      body.start-view .course-options { margin-top: 4px; padding-top: 0px; }
+      body.start-view .section-label { margin-bottom: 6px; }
+      body.start-view .mode-options { gap: 7px; }
+      body.start-view .mode-option { padding: 10px 12px; }
+      body.start-view .primary { min-height: 48px; margin-top: 14px; }
+      body.start-view .question-number-grid { gap: 5px; }
+      body.start-view .question-number-button { min-height: 32px; }
+      body.start-view .question-picker { margin-top: 10px; padding-top: 10px; }
+    }
+    .course-progress { margin: 0 0 18px; color: var(--muted); font-size: 11px; text-align: center; letter-spacing: .16em; }
+    .result-actions { margin-top: 20px; }
+
     .course-answer-list {
       display: none;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -531,7 +607,7 @@
       line-height: 1.7;
       text-align: center;
     }
-    
+
     #countdown-overlay {
       position: fixed;
       inset: 0;
@@ -573,6 +649,50 @@
         transform: scale(1);
       }
     }
+
+    @media (max-width: 520px) {
+      .app {
+        width: min(100% - 28px, 760px);
+      }
+
+      header {
+        padding-top: 20px;
+      }
+
+      .header-right {
+        gap: 9px;
+      }
+
+      .header-mark {
+        font-size: 9px;
+      }
+
+      main {
+        padding: 36px 0 48px;
+      }
+
+      .settings {
+        margin: 36px auto 0;
+        padding: 20px 26px 19px;
+      }
+
+      .answer-panel {
+        padding: 15px;
+      }
+
+      .timer {
+        font-size: 31px;
+      }
+
+      .review-card {
+        padding: 15px;
+      }
+
+      .review-step-body {
+        padding: 0 12px 14px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -591,7 +711,7 @@
                 type="button"
                 aria-label="音声設定を開く"
                 aria-expanded="false">
-          ⚙
+          ≡
         </button>
       </div>
     </header>
@@ -606,9 +726,7 @@
           <input id="bgm-enabled" type="checkbox" checked>
           BGM
         </label>
-        <div class="sound-setting-description" id="bgm-track-name">
-  Music ／ By BGMemon
-</div>
+        <div class="sound-setting-description" id="bgm-track-name">Music ／ By BGMemon</div>
         <div class="sound-volume">
           <label for="bgm-volume">VOLUME</label>
           <input id="bgm-volume" type="range" min="0" max="100" value="25">
@@ -646,13 +764,31 @@
               </button>
               <button class="mode-option course-option" data-course="20" type="button">
                 <span class="mode-name">20問コース</span>
-                <span class="mode-note">20 QUESTIONS ／ 20 MINUTES</span>
+                <span class="mode-note">TWENTY QUESTIONS ／ 20 MINUTES</span>
+              </button>
+              <button class="mode-option course-option" data-course="select" type="button">
+                <span class="mode-name">選択出題コース</span>
+                <span class="mode-note">SELECT ONE QUESTION ／ 60 SECONDS</span>
               </button>
             </div>
           </div>
-        </div>
+          <div id="question-picker" class="question-picker" hidden>
+            <div class="question-picker-window">
+              <div class="question-picker-head">
+                <p class="question-picker-label">SELECT QUESTION</p>
+                <button id="question-picker-close" type="button">×</button>
+              </div>
 
-        <button id="start-button" class="primary" type="button">START</button>
+              <div id="question-number-grid" class="question-number-grid"></div>
+
+              <div id="question-preview" class="question-preview">
+                <span class="question-preview-placeholder"></span>
+              </div>
+            </div>
+          </div>
+
+          <button id="start-button" class="primary" type="button">START</button>
+        </div>
       </section>
 
       <section id="game-screen" class="screen">
@@ -673,9 +809,7 @@
           </div>
         </div>
 
-          <button id="solved-button" class="primary submit" type="button">
-            解答を見る
-          </button>
+        <button id="solved-button" class="primary submit" type="button">解答を見る</button>
       </section>
 
       <section id="result-screen" class="screen">
@@ -738,7 +872,6 @@
       DEFINITE: "definite"
     });
 
-
     // 問題文・模範解答・置換・解答過程を一元管理
     const QUESTIONS = [
       {
@@ -747,7 +880,7 @@
         answerTex: "-\\frac{1}{3}\\cos^3 x",
         steps: [
           "\\int \\sin x\\cos^2 x\\,dx",
-          "\\cos x=u\\quad とおくと\\quad du=-\\sin x\\,dx",
+          "\\cos x=u\\quad とおく\\quad du=-\\sin x\\,dx",
           "=-\\int u^2\\,du",
           "=-\\frac{1}{3}u^3",
           "=-\\frac{1}{3}\\cos^3 x+C"
@@ -821,7 +954,7 @@
         answerTex: "\\theta",
         substitution: "x=2\\sin\\theta",
         steps: [
-          "x=2\\sin\\theta\\quad とおくと\\quad dx=2\\cos\\theta\\,d\\theta",
+          "x=2\\sin\\theta\\quad とおく\\quad dx=2\\cos\\theta\\,d\\theta",
           "\\int\\frac{1}{\\sqrt{4-x^2}}dx",
           "=\\int\\frac{1}{2\\sqrt{1-\\sin^2\\theta}}\\cdot2\\cos\\theta\\,d\\theta",
           "=\\int d\\theta",
@@ -834,7 +967,8 @@
         answerTex: "\\tan x-\\frac{1}{\\cos x}",
         steps: [
           "\\int\\frac{dx}{1+\\sin x}=\\int\\frac{1-\\sin x}{1-\\sin^2x}dx",
-          "=\\int\\frac{1-\\sin x}{\\cos^2x}dx",          "=\\int\\left(\\frac{1}{\\cos^2x}-\\frac{\\sin x}{\\cos^2x}\\right)dx",
+          "=\\int\\frac{1-\\sin x}{\\cos^2x}dx",
+          "=\\int\\left(\\frac{1}{\\cos^2x}-\\frac{\\sin x}{\\cos^2x}\\right)dx",
           "=\\tan x-\\frac{1}{\\cos x}+C"
         ]
       },
@@ -854,7 +988,7 @@
         answerTex: "te^t-e^t",
         substitution: "t=x^2",
         steps: [
-          "x^2=t\\quad とおくと\\quad 2x\\,dx=dt",
+          "x^2=t\\quad とおく\\quad 2x\\,dx=dt",
           "\\int2x^3e^{x^2}dx=\\int te^t\\,dt",
           "=\\int t(e^t)'dt",
           "=te^t-\\int e^t dt",
@@ -896,7 +1030,7 @@
         answerTex: "\\frac{1}{\\sqrt6}\\theta",
         substitution: "x=\\sqrt{\\frac{3}{2}}\\tan\\theta",
         steps: [
-          "x=\\sqrt{\\frac32}\\tan\\theta\\quad とおくと\\quad dx=\\sqrt{\\frac32}\\frac{1}{\\cos^2\\theta}d\\theta",
+          "x=\\sqrt{\\frac32}\\tan\\theta\\quad とおく\\quad dx=\\sqrt{\\frac32}\\frac{1}{\\cos^2\\theta}d\\theta",
           "\\int\\frac{dx}{2x^2+3}",
           "=\\frac{1}{\\sqrt6}\\int d\\theta",
           "=\\frac{1}{\\sqrt6}\\theta+C"
@@ -918,7 +1052,7 @@
         answerTex: "\\frac{1}{\\sqrt2}\\log\\left|\\frac{t-\\sqrt2}{t+\\sqrt2}\\right|",
         substitution: "t=\\sqrt{x+1}",
         steps: [
-          "\\sqrt{x+1}=t\\quad とおくと\\quad x=t^2-1,\\quad dx=2t\\,dt",
+          "\\sqrt{x+1}=t\\quad とおく\\quad x=t^2-1,\\quad dx=2t\\,dt",
           "=\\int\\frac{2}{t^2-2}dt",
           "=\\int\\frac{2}{(t+\\sqrt2)(t-\\sqrt2)}dt",
           "=\\frac{1}{\\sqrt2}\\int\\left(\\frac{1}{t-\\sqrt2}-\\frac{1}{t+\\sqrt2}\\right)dt",
@@ -932,7 +1066,7 @@
         substitution: "x+\\frac{1}{2}=\\frac{\\sqrt{3}}{2}\\tan\\theta",
         steps: [
           "\\int\\frac{dx}{x^2+x+1}=\\int\\frac{dx}{(x+\\frac12)^2+\\frac34}",
-          "x+\\frac12=\\frac{\\sqrt3}{2}\\tan\\theta\\quad とおくと",
+          "x+\\frac12=\\frac{\\sqrt3}{2}\\tan\\theta\\quad とおく",
           "dx=\\frac{\\sqrt3}{2}\\frac{1}{\\cos^2\\theta}d\\theta",
           "=\\int\\frac{2}{\\sqrt3}d\\theta",
           "=\\frac{2}{\\sqrt3}\\theta+C"
@@ -972,32 +1106,24 @@
       courseIndex: -1,
       courseSolved: 0,
       courseTimedOut: 0,
-      courseLength: 1,
+      courseLength: "1",
+      selectedQuestionId: null,
       completedCourse: false
     };
 
     const $ = (id) => document.getElementById(id);
-        const BGM_TRACKS = {
-          title: {
-            src: "audio/0393_Hologram-Dialogue.mp3",
-            label: "Hologram Dialogue ／ BGMemon"
-          },
-          game: {
-            src: "audio/0325_NEWS現代深層.mp3",
-            label: "NEWS現代深層 ／ BGMemon"
-          },
-          result: {
-            src: "audio/0328_サンドボックスルーム.mp3",
-            label: "サンドボックスルーム ／ BGMemon"
-          }
-        };
+    const BGM_TRACKS = {
+      title: { src: "audio/0393_Hologram-Dialogue.mp3", label: "Hologram Dialogue ／ BGMemon" },
+      game: { src: "audio/0325_NEWS現代深層.mp3", label: "NEWS現代深層 ／ BGMemon" },
+      result: { src: "audio/0328_サンドボックスルーム.mp3", label: "サンドボックスルーム ／ BGMemon" }
+    };
 
-        const SE_TRACKS = {
-          cursor: "audio/カーソル移動5.mp3",
-          cancel: "audio/キャンセル5.mp3",
-          course: "audio/キャンセル7.mp3",
-          finish: "audio/決定ボタンを押す33.mp3"
-        };
+    const SE_TRACKS = {
+      cursor: "audio/カーソル移動5.mp3",
+      cancel: "audio/キャンセル5.mp3",
+      course: "audio/キャンセル7.mp3",
+      finish: "audio/決定ボタンを押す33.mp3"
+    };
 
     const DEFAULT_SOUND_SETTINGS = {
       bgmEnabled: true,
@@ -1029,8 +1155,6 @@
     let audioUnlocked = false;
 
     const bgmPlayer = $("bgm-player");
-    
-    let previousDisplayedSecond = null;
 
     function playSE(key) {
       if (!soundSettings.seEnabled) return;
@@ -1233,36 +1357,130 @@
 
     function chooseCourseLength(length) {
       playSE("course");
-      state.courseLength = Number(length);
+      state.courseLength = String(length);
 
       document.querySelectorAll(".course-option").forEach(button => {
         button.classList.toggle(
           "selected",
-          Number(button.dataset.course) === state.courseLength
+          button.dataset.course === state.courseLength
         );
       });
 
+      $("question-picker").hidden =
+        state.courseLength !== "select";
+
       updateStartAvailability();
     }
+
+    function createQuestionPicker() {
+      const grid = $("question-number-grid");
+      grid.innerHTML = "";
+
+      QUESTIONS.forEach(question => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "question-number-button";
+        button.textContent = String(question.id).padStart(2, "0");
+
+        button.dataset.questionId = question.id;
+
+        button.addEventListener("mouseenter", () => {
+          const preview = $("question-preview");
+          preview.classList.remove("active");
+          preview.innerHTML = "";
+
+          renderMath(
+            preview,
+            `\\int ${question.expression}\\,d${question.variable}`,
+            true
+          );
+          preview.classList.add("active");
+        });
+
+        button.addEventListener("mouseleave", () => {
+          if (document.activeElement !== button) {
+            $("question-preview").innerHTML =
+              '<span class="question-preview-placeholder"></span>';
+            $("question-preview").classList.remove("active");
+          }
+        });
+
+        button.addEventListener("focus", () => {
+          const preview = $("question-preview");
+
+          preview.hidden = false;
+          preview.innerHTML = "";
+
+          renderMath(
+            preview,
+            `\\int ${question.expression}\\,d${question.variable}`,
+            true
+          );
+        });
+
+        button.addEventListener("blur", () => {
+          $("question-preview").hidden = true;
+        });
+
+        button.addEventListener("click", () => {
+          playSE("cursor");
+
+          state.selectedQuestionId = question.id;
+
+          grid.querySelectorAll(".question-number-button").forEach(item => {
+            item.classList.toggle(
+              "selected",
+              Number(item.dataset.questionId) === state.selectedQuestionId
+            );
+          });
+
+          updateStartAvailability();
+        });
+
+        button.dataset.questionId = question.id;
+        grid.appendChild(button);
+      });
+    }
+
+    createQuestionPicker();
+
+    $("question-picker-close").addEventListener("click", () => {
+      playSE("cancel");
+      $("question-preview").hidden = true;
+      $("question-picker").hidden = true;
+    });
 
     connectSoundSettings();
     document.querySelectorAll(".course-option").forEach(button => {
       button.classList.toggle(
         "selected",
-        Number(button.dataset.course) === state.courseLength
+        button.dataset.course === state.courseLength
       );
     });
 
 updateStartAvailability();
 
     function startSelectedCourse() {
-      // 選択状態は state.courseLength で一元管理する。
       clearTimer();
-      if (Number(state.courseLength) === 20) {
+
+      if (state.courseLength === "20") {
         startCourse();
-      } else {
-        startGame();
+        return;
       }
+
+      if (state.courseLength === "select") {
+        const question = QUESTIONS.find(
+          q => q.id === state.selectedQuestionId
+        );
+
+        if (!question) return;
+
+        startGame(question);
+        return;
+      }
+
+      startGame();
     }
 
     function getAvailableQuestions() {
@@ -1271,21 +1489,25 @@ updateStartAvailability();
 
     function updateStartAvailability() {
       const available = getAvailableQuestions().length;
-      const canStart = state.courseLength === 20 ? available === 20 : available > 0;
+
+      let canStart = false;
+
+      if (state.courseLength === "20") {
+        canStart = available === 20;
+      } else if (state.courseLength === "select") {
+        canStart = state.selectedQuestionId !== null;
+      } else {
+        canStart = available > 0;
+      }
+
       $("start-button").disabled = !canStart;
-      $("start-button").textContent = canStart ? "START" : "NO QUESTIONS YET";
+      $("start-button").textContent =
+        canStart ? "START" : "SELECT A QUESTION";
     }
 
     function pickQuestion() {
       const pool = getAvailableQuestions();
       return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
-    }
-    
-    function formatIntegralExpression(expression) {
-      return expression.replace(
-        /\\frac\{1\}\{([^{}]*)\}/g,
-        "\\frac{d x}{$1}"
-      );
     }
 
     async function renderMath(element, tex, display = false) {
@@ -1298,7 +1520,7 @@ updateStartAvailability();
         element.textContent = tex;
       }
     }
-    
+
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.toggle(
@@ -1315,7 +1537,7 @@ updateStartAvailability();
 
       switchBgm(trackKey);
     }
-    
+
     function clearTimer() {
       if (state.timerId !== null) {
         clearInterval(state.timerId);
@@ -1339,13 +1561,11 @@ updateStartAvailability();
         state.remaining <= 10
       );
 
-      previousDisplayedSecond = totalSeconds;
     }
 
     function startTimer() {
       clearTimer();
       state.remaining = 60;
-      previousDisplayedSecond = null;
       state.startedAt = Date.now();
       state.running = true;
       updateTimerDisplay();
@@ -1423,10 +1643,14 @@ updateStartAvailability();
       $("question-math").innerHTML = "";
       renderMath(
         $("question-math"),
-        `\\int ${question.expression.replace(
-          /^\\frac\{1\}\{(.+)\}$/,
-          "\\frac{d" + question.variable + "}{$1}"
-        )}`,
+        `\\int ${
+          /^\\frac\{1\}\{(.+)\}$/.test(question.expression)
+            ? question.expression.replace(
+                /^\\frac\{1\}\{(.+)\}$/,
+                "\\frac{d" + question.variable + "}{$1}"
+              )
+            : question.expression + "\\," + "d" + question.variable
+        }`,
         true
       );
 
@@ -1447,7 +1671,7 @@ updateStartAvailability();
       startTimer();
     }
 
-    function startGame() {
+    function startGame(selectedQuestion = null) {
       clearTimer();
       state.completedCourse = false;
       state.running = false;
@@ -1459,7 +1683,7 @@ updateStartAvailability();
       state.courseSolved = 0;
       state.courseTimedOut = 0;
 
-      const question = pickQuestion();
+      const question = selectedQuestion || pickQuestion();
       if (!question) {
         updateStartAvailability();
         showScreen("start-screen");
@@ -1503,18 +1727,6 @@ updateStartAvailability();
       displayQuestion(question, progress);
     }
 
-    function nextCourseQuestion() {
-      if (!state.courseActive) return;
-      clearTimer();
-      state.running = false;
-      if (state.courseIndex >= state.courseQuestions.length - 1) {
-        completeCourse();
-        return;
-      }
-      state.courseIndex += 1;
-      displayCourseQuestion();
-    }
-
     function completeCourse() {
       clearTimer();
       state.running = false;
@@ -1534,7 +1746,7 @@ updateStartAvailability();
       $("course-progress").hidden = true;
       showScreen("result-screen");
       }
-    
+
     function revealAnswer() {
       // running の値だけに依存すると、時間切れ処理との境界で
       // ボタン操作が無視されるため、表示中の画面と問題の有無で判定する。
@@ -1562,7 +1774,7 @@ updateStartAvailability();
 
       state.running = false;
       clearTimer();
-      if (reason === "time") {playSE("finish");}
+      if (reason === "time") playSE("finish");
 
       if (reason === "time") {
         state.courseTimedOut += 1;
@@ -1585,12 +1797,12 @@ updateStartAvailability();
 
       state.running = false;
       clearTimer();
-      if (reason === "time") {playSE("finish");}
+      if (reason === "time") playSE("finish");
 
       $("result-title").textContent = reason === "time" ? "TIME UP" : "RESULT";
       $("result-message").textContent = "";
 
-      const totalSeconds = Math.min(60,Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000)));
+      const totalSeconds = Math.min(60, Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000)));
       const minutes = Math.floor(totalSeconds / 60);
       const seconds = totalSeconds % 60;
 
@@ -1625,7 +1837,6 @@ updateStartAvailability();
 
       const courseList = $("course-answer-list");
       const reviewCards = document.querySelectorAll("#review-screen .review-card");
-      const reviewSteps = $("review-steps");
       const reviewStepsPanel = document.querySelector("#review-screen .review-steps");
 
   // 20問コースの振り返り
@@ -1700,12 +1911,16 @@ updateStartAvailability();
 
       await renderMath(
         $("review-question"),
-        `\\int ${q.expression.replace(
-          /^\\frac\{1\}\{(.+)\}$/,
+        `\\int ${
+          /^\\frac\{1\}\{(.+)\}$/.test(q.expression)
+            ? q.expression.replace(
+                /^\\frac\{1\}\{(.+)\}$/,
           "\\frac{d" + q.variable + "}{$1}"
-        )}`,
-        true
-      );
+            )
+          : q.expression + "\\," + "d" + q.variable
+      }`,
+      true
+    );
 
       await renderMath(
         $("review-model-answer"),
@@ -1782,7 +1997,7 @@ updateStartAvailability();
       showScreen("start-screen");
       updateStartAvailability();
     });
-    
+
     document.addEventListener(
       "pointerdown",
       unlockAndStartBgm,
@@ -1794,7 +2009,7 @@ updateStartAvailability();
       unlockAndStartBgm,
       { once: true }
     );
-    
+
     updateStartAvailability();
   </script>
 </body>
