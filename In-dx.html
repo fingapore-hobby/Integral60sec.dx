@@ -7,450 +7,83 @@
   <title>∫60sec.dx — INTEGRAL SIXTY</title>
 
   <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['\\(', '\\)']],
-        displayMath: [['\\[', '\\]']],
-        packages: {'[+]': ['ams']}
-      },
-      chtml: { scale: 1.08 },
-      startup: { typeset: false }
-    };
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], packages: {'[+]': ['ams']} }, chtml: { scale: 1.08 }, startup: { typeset: false } };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #090909;
-      --panel: #11100e;
-      --panel-2: #17140f;
-      --orange: #EBAA36;
-      --orange-bright: #F2BD59;
-      --orange-dim: #A77A32;
-      --text: #E8D8B9;
-      --muted: #82745D;
-      --line: #382B18;
-      --danger: #C87955;
-      --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP",
-               "Noto Serif", "MS PMincho", "Times New Roman", serif;
-    }
-
+    :root { color-scheme: dark; --bg: #090909; --panel: #11100e; --panel-2: #17140f; --orange: #EBAA36; --orange-bright: #F2BD59; --orange-dim: #A77A32; --text: #E8D8B9; --muted: #82745D; --line: #382B18; --danger: #C87955; --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "Noto Serif", "MS PMincho", "Times New Roman", serif; }
     * { box-sizing: border-box; }
     html { min-height: 100%; background: var(--bg); }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 50% 35%, rgba(113, 76, 23, .09), transparent 48%),
-        var(--bg);
-      font-family: var(--serif);
-      letter-spacing: .045em;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    body { margin: 0; min-height: 100vh; color: var(--text); background: radial-gradient(ellipse at 50% 35%, rgba(113, 76, 23, .09), transparent 48%), var(--bg); font-family: var(--serif); letter-spacing: .045em; -webkit-font-smoothing: antialiased; }
     button, input { font: inherit; }
     button { color: inherit; }
-    .app {
-      width: min(100% - 36px, 760px);
-      min-height: 100vh;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 0 12px;
-      border-bottom: 1px solid rgba(235,170,54,.19);
-    }
-    .brand-small {
-      color: var(--orange-dim);
-      font-family: var(--serif);
-      font-size: 12px;
-      letter-spacing: .17em;
-    }
-    .header-mark {
-      color: #65502D;
-      font-size: 12px;
-      letter-spacing: .2em;
-    }
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .sound-settings-button {
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--line);
-      background: rgba(17,16,14,.8);
-      color: var(--orange-dim);
-      font-size: 18px;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    .sound-settings-button:hover {
-      border-color: var(--orange-dim);
-      color: var(--orange-bright);
-    }
-
-    .sound-settings-panel {
-      position: absolute;
-      z-index: 1000;
-      top: 62px;
-      right: 0;
-      width: min(360px, calc(100vw - 36px));
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      background: #11100e;
-      box-shadow: 0 12px 30px rgba(0,0,0,.55);
-      animation: appear .2s ease both;
-    }
-
-    .sound-settings-panel[hidden] {
-      display: none;
-    }
-
-    .sound-settings-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 13px;
-      border-bottom: 1px solid var(--line);
-      color: var(--orange-dim);
-      font-size: 11px;
-      letter-spacing: .2em;
-    }
-
-    .sound-settings-head button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    .sound-setting {
-      padding: 16px 0;
-      border-bottom: 1px solid rgba(56,43,24,.65);
-    }
-
-    .sound-setting-title {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--text);
-      font-size: 13px;
-      letter-spacing: .12em;
-    }
-
-    .sound-setting-description {
-      margin: 5px 0 12px 23px;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .13em;
-    }
-
-    .sound-volume {
-      display: grid;
-      grid-template-columns: 52px minmax(0,1fr) 38px;
-      align-items: center;
-      gap: 9px;
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .1em;
-    }
-
-    .sound-volume input {
-      width: 100%;
-      accent-color: var(--orange);
-      cursor: pointer;
-    }
-
-    .sound-volume span {
-      color: var(--orange-bright);
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sound-checks {
-      display: grid;
-      gap: 13px;
-      border-bottom: 0;
-    }
-
-    .sound-checks label {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .sound-settings-panel input[type="checkbox"] {
-      accent-color: var(--orange);
-      cursor: pointer;
-    }
-
-    main {
-      flex: 1;
-      display: grid;
-      place-items: center;
-      padding: 22px 0 28px;
-    }
-    .screen {
-      display: none;
-      width: 100%;
-      animation: appear .45s ease both;
-    }
+    .app { width: min(100% - 36px, 760px); min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; position: relative; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 0 12px; border-bottom: 1px solid rgba(235,170,54,.19); }
+    .brand-small { color: var(--orange-dim); font-family: var(--serif); font-size: 12px; letter-spacing: .17em; }
+    .header-mark { color: #65502D; font-size: 12px; letter-spacing: .2em; }
+    .header-right { display: flex; align-items: center; gap: 16px; }
+    .sound-settings-button { width: 34px; height: 34px; border: 1px solid var(--line); background: rgba(17,16,14,.8); color: var(--orange-dim); font-size: 18px; cursor: pointer; transition: .2s ease; }
+    .sound-settings-button:hover { border-color: var(--orange-dim); color: var(--orange-bright); }
+    .sound-settings-panel { position: absolute; z-index: 1000; top: 62px; right: 0; width: min(360px, calc(100vw - 36px)); padding: 18px 20px; border: 1px solid var(--line); background: #11100e; box-shadow: 0 12px 30px rgba(0,0,0,.55); animation: appear .2s ease both; }
+    .sound-settings-panel[hidden] { display: none; }
+    .sound-settings-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 13px; border-bottom: 1px solid var(--line); color: var(--orange-dim); font-size: 11px; letter-spacing: .2em; }
+    .sound-settings-head button { border: 0; background: transparent; color: var(--muted); font-size: 22px; cursor: pointer; }
+    .sound-setting { padding: 16px 0; border-bottom: 1px solid rgba(56,43,24,.65); }
+    .sound-setting-title { display: flex; align-items: center; gap: 9px; color: var(--text); font-size: 13px; letter-spacing: .12em; }
+    .sound-setting-description { margin: 5px 0 12px 23px; color: var(--muted); font-size: 9px; letter-spacing: .13em; }
+    .sound-volume { display: grid; grid-template-columns: 52px minmax(0,1fr) 38px; align-items: center; gap: 9px; margin-top: 12px; color: var(--muted); font-size: 9px; letter-spacing: .1em; }
+    .sound-volume input { width: 100%; accent-color: var(--orange); cursor: pointer; }
+    .sound-volume span { color: var(--orange-bright); text-align: right; font-variant-numeric: tabular-nums; }
+    .sound-checks { display: grid; gap: 13px; border-bottom: 0; }
+    .sound-checks label { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; }
+    .sound-settings-panel input[type="checkbox"] { accent-color: var(--orange); cursor: pointer; }
+    main { flex: 1; display: grid; place-items: center; padding: 22px 0 28px; }
+    .screen { display: none; width: 100%; animation: appear .45s ease both; }
     .screen.active { display: block; }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .hero { text-align: center; }
-    .title {
-      margin: 0;
-      color: var(--orange);
-      font-size: clamp(58px, 12vw, 94px);
-      line-height: 1.15;
-      font-weight: 500;
-      letter-spacing: -.055em;
-      text-shadow: 0 0 34px rgba(235,170,54,.10);
-    }
-    .subtitle {
-      margin: 12px 0 0;
-      color: #A98447;
-      font-size: 12px;
-      letter-spacing: .34em;
-    }
-    .title-rule {
-      width: 54px;
-      height: 1px;
-      margin: 34px auto 28px;
-      background: var(--orange-dim);
-      opacity: .75;
-    }
-    .tagline {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: .16em;
-    }
-    .settings {
-      width: min(100%, 440px);
-      margin: 34px auto 0;
-      padding: 25px 26px 24px;
-      border: 1px solid var(--line);
-      background: rgba(17,16,14,.72);
-    }
-    .section-label {
-      margin: 0 0 17px;
-      color: var(--orange-dim);
-      font-size: 11px;
-      letter-spacing: .2em;
-      text-align: left;
-    }
-    .mode-options {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .mode-option {
-      width: 100%;
-      padding: 12px 15px;
-      border: 1px solid #302719;
-      background: #0c0b09;
-      color: #8F8066;
-      text-align: left;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-    .mode-option.selected {
-      border-color: var(--orange-dim);
-      color: var(--orange-bright);
-      background: rgba(235,170,54,.07);
-      box-shadow: inset 2px 0 0 var(--orange);
-    }
-    .mode-option:focus-visible, .primary:focus-visible,
-    .key:focus-visible, input:focus-visible {
-      outline: 2px solid var(--orange-bright);
-      outline-offset: 3px;
-    }
+    .title { margin: 0; color: var(--orange); font-size: clamp(58px, 12vw, 94px); line-height: 1.15; font-weight: 500; letter-spacing: -.055em; text-shadow: 0 0 34px rgba(235,170,54,.10); }
+    .subtitle { margin: 12px 0 0; color: #A98447; font-size: 12px; letter-spacing: .34em; }
+    .title-rule { width: 54px; height: 1px; margin: 34px auto 28px; background: var(--orange-dim); opacity: .75; }
+    .tagline { margin: 0; color: var(--muted); font-size: 13px; letter-spacing: .16em; }
+    .settings { width: min(100%, 440px); margin: 34px auto 0; padding: 25px 26px 24px; border: 1px solid var(--line); background: rgba(17,16,14,.72); }
+    .section-label { margin: 0 0 17px; color: var(--orange-dim); font-size: 11px; letter-spacing: .2em; text-align: left; }
+    .mode-options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .mode-option { width: 100%; padding: 12px 15px; border: 1px solid #302719; background: #0c0b09; color: #8F8066; text-align: left; cursor: pointer; transition: .2s ease; }
+    .mode-option.selected { border-color: var(--orange-dim); color: var(--orange-bright); background: rgba(235,170,54,.07); box-shadow: inset 2px 0 0 var(--orange); }
+    .mode-option:focus-visible, .primary:focus-visible, .key:focus-visible, input:focus-visible { outline: 2px solid var(--orange-bright); outline-offset: 3px; }
     .mode-name { font-size: 15px; }
-    .mode-note {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-family: var(--serif);
-      font-size: 10px;
-      letter-spacing: .12em;
-    }
-    .mode-option:disabled {
-      display: none;
-    }
-    .mode-option:disabled .mode-note::after {
-      content: "  — COMING LATER";
-      color: #80612F;
-    }
-    .primary {
-      display: block;
-      width: min(100%, 440px);
-      min-height: 58px;
-      margin: 18px auto 0;
-      border: 1px solid var(--orange);
-      background: var(--orange);
-      color: #171108;
-      font-size: 15px;
-      letter-spacing: .22em;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-    .primary:hover:not(:disabled) {
-      background: var(--orange-bright);
-      box-shadow: 0 0 28px rgba(235,170,54,.14);
-    }
+    .mode-note { display: block; margin-top: 4px; color: var(--muted); font-family: var(--serif); font-size: 10px; letter-spacing: .12em; }
+    .mode-option:disabled { display: none; }
+    .mode-option:disabled .mode-note::after { content: "  — COMING LATER"; color: #80612F; }
+    .primary { display: block; width: min(100%, 440px); min-height: 58px; margin: 18px auto 0; border: 1px solid var(--orange); background: var(--orange); color: #171108; font-size: 15px; letter-spacing: .22em; cursor: pointer; transition: .2s ease; }
+    .primary:hover:not(:disabled) { background: var(--orange-bright); box-shadow: 0 0 28px rgba(235,170,54,.14); }
     .primary:disabled { opacity: .45; cursor: not-allowed; }
-    .small-note {
-      margin: 17px 0 0;
-      color: #655B49;
-      font-size: 11px;
-      text-align: center;
-      letter-spacing: .08em;
-      line-height: 1.9;
-    }
-
-    .game-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 22px;
-    }
-    .eyebrow {
-      color: var(--orange-dim);
-      font-size: 11px;
-      letter-spacing: .2em;
-    }
+    .small-note { margin: 17px 0 0; color: #655B49; font-size: 11px; text-align: center; letter-spacing: .08em; line-height: 1.9; }
+    .game-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 22px; }
+    .eyebrow { color: var(--orange-dim); font-size: 11px; letter-spacing: .2em; }
     .timer-wrap { text-align: right; }
-    .timer {
-      color: var(--orange-bright);
-      font-size: 36px;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: .04em;
-    }
-    .timer-caption {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .18em;
-    }
-    .timer-bar {
-      height: 2px;
-      margin-bottom: 20px;
-      background: #292117;
-      overflow: hidden;
-    }
-    .timer-fill {
-      width: 100%;
-      height: 100%;
-      background: var(--orange);
-      transform-origin: left;
-      transition: width .15s linear;
-    }
+    .timer { color: var(--orange-bright); font-size: 36px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+    .timer-caption { margin-top: 7px; color: var(--muted); font-size: 9px; letter-spacing: .18em; }
+    .timer-bar { height: 2px; margin-bottom: 20px; background: #292117; overflow: hidden; }
+    .timer-fill { width: 100%; height: 100%; background: var(--orange); transform-origin: left; transition: width .15s linear; }
     .timer.urgent { color: var(--danger); }
-    .question-area {
-      text-align: center;
-      padding: 8px 0 35px;
-      height: 250px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .question-math {
-      width: 100%;
-      height: 240px;
-      min-height: 240px;
-      display: grid;
-      place-items: center;
-      color: var(--orange-bright);
-      font-size: clamp(22px, 5vw, 32px);
-      overflow-x: auto;
-      overflow-y: hidden;
-    }
-    .question-label {
-      margin: 0 0 -10px;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: .12em;
-    }
-    .question-math .placeholder {
-      color: #766344;
-      font-size: 14px;
-    }
-    .answer-panel {
-      border: 1px solid var(--line);
-      background: rgba(17,16,14,.8);
-      padding: 21px;
-    }
-    .answer-label {
-      margin: 0 0 12px;
-      color: var(--orange-dim);
-      font-size: 10px;
-      letter-spacing: .2em;
-    }
+    .question-area { text-align: center; padding: 8px 0 35px; height: 250px; display: flex; flex-direction: column; align-items: center; }
+    .question-math { width: 100%; height: 240px; min-height: 240px; display: grid; place-items: center; color: var(--orange-bright); font-size: clamp(22px, 5vw, 32px); overflow-x: auto; overflow-y: hidden; }
+    .question-label { margin: 0 0 -10px; color: var(--muted); font-size: 12px; letter-spacing: .12em; }
+    .question-math .placeholder { color: #766344; font-size: 14px; }
+    .answer-panel { border: 1px solid var(--line); background: rgba(17,16,14,.8); padding: 21px; }
+    .answer-label { margin: 0 0 12px; color: var(--orange-dim); font-size: 10px; letter-spacing: .2em; }
     .result { text-align: center; }
-    .result-kicker {
-      color: var(--orange-dim);
-      font-size: 11px;
-      letter-spacing: .25em;
-    }
-    .result-title {
-      margin: 4px 0 10px;
-      color: var(--orange);
-      font-size: clamp(43px, 10vw, 66px);
-      font-weight: 500;
-      letter-spacing: .04em;
-    }
+    .result-kicker { color: var(--orange-dim); font-size: 11px; letter-spacing: .25em; }
+    .result-title { margin: 4px 0 10px; color: var(--orange); font-size: clamp(43px, 10vw, 66px); font-weight: 500; letter-spacing: .04em; }
     .result-message { color: var(--muted); font-size: 13px; }
-    .result-time {
-      margin: 35px 0;
-      color: var(--orange-bright);
-      font-size: 38px;
-      font-variant-numeric: tabular-nums;
-    }
-    .result-time small {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .18em;
-    }
-    .result-answer {
-      margin: 28px 0;
-      padding: 22px;
-      border: 1px solid var(--line);
-      color: var(--text);
-    }
+    .result-time { margin: 35px 0; color: var(--orange-bright); font-size: 38px; font-variant-numeric: tabular-nums; }
+    .result-time small { display: block; margin-top: 8px; color: var(--muted); font-size: 10px; letter-spacing: .18em; }
+    .result-answer { margin: 28px 0; padding: 22px; border: 1px solid var(--line); color: var(--text); }
     .result-answer .answer-label { text-align: left; }
-    footer {
-      padding: 10px 0 12px;
-      border-top: 1px solid rgba(235,170,54,.13);
-      color: #554B3B;
-      font-size: 10px;
-      text-align: center;
-      letter-spacing: .16em;
-    }
-
+    footer { padding: 10px 0 12px; border-top: 1px solid rgba(235,170,54,.13); color: #554B3B; font-size: 10px; text-align: center; letter-spacing: .16em; }
     .review { width: 100%; }
     .review-head { text-align: center; margin-bottom: 12px; }
     .review-title { margin: 12px 0; color: var(--orange); font-size: clamp(34px, 8vw, 54px); font-weight: 500; }
@@ -466,86 +99,15 @@
     .secondary { display: block; width: min(100%, 440px); min-height: 52px; margin: 12px auto 0; border: 1px solid var(--orange-dim); background: transparent; color: var(--orange-bright); letter-spacing: .16em; cursor: pointer; }
     .secondary:hover { background:rgba(235,170,54,.07); }
     .course-options { margin-top: 0; }
-    .question-picker {
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: rgba(0,0,0,.72);
-      backdrop-filter: blur(3px);
-    }
-
-    .question-picker[hidden] {
-      display: none;
-    }
-
-    .question-picker-window {
-      width: min(100%, 390px);
-      padding: 34px 28px 18px;
-      border: 1px solid var(--orange-dim);
-      background: #11100e;
-      box-shadow: 0 15px 50px rgba(0,0,0,.65);
-      animation: appear .2s ease both;
-    }
-
-    .question-picker-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-
-    #question-picker-close {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 25px;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    #question-picker-close:hover {
-      color: var(--orange-bright);
-    }
-
-    .question-preview {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      height: 70px;
-      min-height: 70px;
-      max-height: 70px;
-      box-sizing: border-box;
-      margin-top: 8px;
-      margin-bottom: 0;
-      padding: 12px 8px;
-      overflow: hidden;
-      border-top: 1px solid rgba(167,122,50,.25);
-      border-bottom: 1px solid rgba(167,122,50,.25);
-      color: var(--orange-bright);
-      font-size: 20px;
-      opacity: .58;
-      filter: blur(.35px);
-      text-shadow: 0 0 12px rgba(235,170,54,.35);
-    }
-
+    .question-picker { position: fixed; inset: 0; z-index: 2000; display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(0,0,0,.72); backdrop-filter: blur(3px); }
+    .question-picker[hidden] { display: none; }
+    .question-picker-window { width: min(100%, 390px); padding: 34px 28px 18px; border: 1px solid var(--orange-dim); background: #11100e; box-shadow: 0 15px 50px rgba(0,0,0,.65); animation: appear .2s ease both; }
+    .question-picker-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+    #question-picker-close { border: none; background: transparent; color: var(--muted); font-size: 25px; cursor: pointer; line-height: 1; }
+    #question-picker-close:hover { color: var(--orange-bright); }
+    .question-preview { display: flex; justify-content: center; align-items: center; width: 100%; height: 70px; min-height: 70px; max-height: 70px; box-sizing: border-box; margin-top: 8px; margin-bottom: 0; padding: 12px 8px; overflow: hidden; border-top: 1px solid rgba(167,122,50,.25); border-bottom: 1px solid rgba(167,122,50,.25); color: var(--orange-bright); font-size: 20px; opacity: .58; filter: blur(.35px); text-shadow: 0 0 12px rgba(235,170,54,.35); }
     .question-preview.active { animation: previewAppear .3s ease both; }
-
-    @keyframes previewAppear {
-      from {
-        opacity: 0;
-        filter: blur(4px);
-      }
-      to {
-        opacity: .58;
-        filter: blur(.35px);
-      }
-    }
-
+    @keyframes previewAppear { from { opacity: 0; filter: blur(4px); } to { opacity: .58; filter: blur(.35px); } }
     .question-picker-label { margin: 0 0 12px; color: var(--muted); font-size: 10px; letter-spacing: .14em; }
     .question-number-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
     .question-number-button { min-height: 42px; border: 1px solid #302719; background: #0c0b09; color: #8F8066; font-size: 13px; cursor: pointer; transition: .2s ease; }
@@ -569,207 +131,66 @@
     }
     .course-progress { margin: 0 0 18px; color: var(--muted); font-size: 11px; text-align: center; letter-spacing: .16em; }
     .result-actions { margin-top: 20px; }
-
-    .course-answer-list {
-      display: none;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 24px;
-      margin: 12px 0;
-    }
-
-    .course-answer-row {
-      display: grid;
-      grid-template-columns: 30px minmax(0, 1fr);
-      gap: 5px;
-      align-items: center;
-      padding: 10px 4px;
-      border-bottom: 1px solid rgba(56,43,24,.7);
-    }
-
-    .course-answer-number {
-      color: var(--orange-dim);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    .course-answer-math {
-      min-width: 0;
-      overflow: visible;
-      overflow-wrap: anywhere;
-      color: var(--text);
-      font-size: 13px;
-      text-align: center;
-    }
-    .course-answer-substitution {
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.7;
-      text-align: center;
-    }
-
-    #countdown-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #090909;
-      color: #d9b879;
-    }
-
-    #countdown-overlay.active {
-      display: flex;
-    }
-
-    .countdown-label {
-      font-family: serif;
-      font-size: 12px;
-      letter-spacing: 0.35em;
-      color: #8c7958;
-      margin-bottom: 20px;
-    }
-
-    #countdown-number {
-      font-family: serif;
-      font-size: clamp(100px, 20vw, 180px);
-      line-height: 1;
-      animation: countdown-appear 0.8s ease;
-    }
-
-    @keyframes countdown-appear {
-      from {
-        opacity: 0;
-        transform: scale(1.35);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
+    .course-answer-list { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; margin: 12px 0; }
+    .course-answer-row { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 5px; align-items: center; padding: 10px 4px; border-bottom: 1px solid rgba(56,43,24,.7); }
+    .course-answer-number { color: var(--orange-dim); font-size: 13px; text-align: center; }
+    .course-answer-math { min-width: 0; overflow: visible; overflow-wrap: anywhere; color: var(--text); font-size: 13px; text-align: center; }
+    .course-answer-substitution { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.7; text-align: center; }
+    #countdown-overlay { position: fixed; inset: 0; z-index: 9999; display: none; flex-direction: column; align-items: center; justify-content: center; background: #090909; color: #d9b879; }
+    #countdown-overlay.active { display: flex; }
+    .countdown-label { font-family: serif; font-size: 12px; letter-spacing: 0.35em; color: #8c7958; margin-bottom: 20px; }
+    #countdown-number { font-family: serif; font-size: clamp(100px, 20vw, 180px); line-height: 1; animation: countdown-appear 0.8s ease; }
+    @keyframes countdown-appear { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; transform: scale(1); } }
     @media (max-width: 520px) {
-      .app {
-        width: min(100% - 28px, 760px);
-      }
-
-      header {
-        padding-top: 20px;
-      }
-
-      .header-right {
-        gap: 9px;
-      }
-
-      .header-mark {
-        font-size: 9px;
-      }
-
-      main {
-        padding: 36px 0 48px;
-      }
-
-      .settings {
-        margin: 36px auto 0;
-        padding: 20px 26px 19px;
-      }
-
-      .answer-panel {
-        padding: 15px;
-      }
-
-      .timer {
-        font-size: 31px;
-      }
-
-      .review-card {
-        padding: 15px;
-      }
-
-      .review-step-body {
-        padding: 0 12px 14px;
-      }
+      .app { width: min(100% - 28px, 760px); }
+      header { padding-top: 20px; }
+      .header-right { gap: 9px; }
+      .header-mark { font-size: 9px; }
+      main { padding: 36px 0 48px; }
+      .settings { margin: 36px auto 0; padding: 20px 26px 19px; }
+      .answer-panel { padding: 15px; }
+      .timer { font-size: 31px; }
+      .review-card { padding: 15px; }
+      .review-step-body { padding: 0 12px 14px; }
     }
-
   </style>
 </head>
 <body>
-<audio id="bgm-player" preload="auto" loop></audio>
-  <div id="countdown-overlay" aria-live="assertive">
-    <div class="countdown-label">GET READY</div>
-    <div id="countdown-number">3</div>
-  </div>
+  <audio id="bgm-player" preload="auto" loop></audio>
+  <div id="countdown-overlay" aria-live="assertive"><div class="countdown-label">GET READY</div><div id="countdown-number">3</div></div>
   <div class="app">
     <header>
       <div class="brand-small">∫60sec.dx</div>
       <div class="header-right">
         <div class="header-mark">INTEGRAL SIXTY</div>
-        <button id="sound-settings-button"
-                class="sound-settings-button"
-                type="button"
-                aria-label="音声設定を開く"
-                aria-expanded="false">
-          ≡
-        </button>
+        <button id="sound-settings-button" class="sound-settings-button" type="button" aria-label="音声設定を開く" aria-expanded="false">≡</button>
       </div>
     </header>
     <div id="sound-settings-panel" class="sound-settings-panel" hidden>
-      <div class="sound-settings-head">
-        <span>SOUND SETTINGS</span>
-        <button id="sound-settings-close" type="button" aria-label="閉じる">×</button>
-      </div>
-
+      <div class="sound-settings-head"><span>SOUND SETTINGS</span><button id="sound-settings-close" type="button" aria-label="閉じる">×</button></div>
       <div class="sound-setting">
-        <label class="sound-setting-title">
-          <input id="bgm-enabled" type="checkbox" checked>
-          BGM
-        </label>
+        <label class="sound-setting-title"><input id="bgm-enabled" type="checkbox" checked> BGM</label>
         <div class="sound-setting-description" id="bgm-track-name">Music ／ By BGMemon</div>
-        <div class="sound-volume">
-          <label for="bgm-volume">VOLUME</label>
-          <input id="bgm-volume" type="range" min="0" max="100" value="25">
-          <span id="bgm-volume-value">25%</span>
-        </div>
+        <div class="sound-volume"><label for="bgm-volume">VOLUME</label><input id="bgm-volume" type="range" min="0" max="100" value="25"><span id="bgm-volume-value">25%</span></div>
       </div>
-
       <div class="sound-setting">
-        <label class="sound-setting-title">
-          <input id="se-enabled" type="checkbox" checked>
-          SOUND EFFECTS
-        </label>
-        <div class="sound-volume">
-          <label for="se-volume">VOLUME</label>
-          <input id="se-volume" type="range" min="0" max="100" value="45">
-          <span id="se-volume-value">45%</span>
-        </div>
+        <label class="sound-setting-title"><input id="se-enabled" type="checkbox" checked> SOUND EFFECTS</label>
+        <div class="sound-volume"><label for="se-volume">VOLUME</label><input id="se-volume" type="range" min="0" max="100" value="45"><span id="se-volume-value">45%</span></div>
       </div>
     </div>
-
     <main>
       <section id="start-screen" class="screen active">
         <div class="hero">
           <h1 class="title">∫60sec.dx</h1>
           <p class="subtitle">I N T E G R A L&nbsp; S I X T Y</p>
         </div>
-
         <div class="settings">
           <div class="course-options">
             <p class="section-label">COURSE</p>
             <div class="mode-options" role="group" aria-label="コース選択">
-              <button class="mode-option course-option selected" data-course="1" type="button">
-                <span class="mode-name">1問コース</span>
-                <span class="mode-note">ONE QUESTION ／ 60 SECONDS</span>
-              </button>
-              <button class="mode-option course-option" data-course="20" type="button">
-                <span class="mode-name">20問コース</span>
-                <span class="mode-note">TWENTY QUESTIONS ／ 20 MINUTES</span>
-              </button>
-              <button class="mode-option course-option" data-course="select" type="button">
-                <span class="mode-name">選択出題コース</span>
-                <span class="mode-note">SELECT ONE QUESTION ／ 60 SECONDS</span>
-              </button>
+              <button class="mode-option course-option selected" data-course="1" type="button"><span class="mode-name">1問コース</span><span class="mode-note">ONE QUESTION ／ 60 SECONDS</span></button>
+              <button class="mode-option course-option" data-course="20" type="button"><span class="mode-name">20問コース</span><span class="mode-note">TWENTY QUESTIONS ／ 20 MINUTES</span></button>
+              <button class="mode-option course-option" data-course="select" type="button"><span class="mode-name">選択出題コース</span><span class="mode-note">SELECT ONE QUESTION ／ 60 SECONDS</span></button>
             </div>
           </div>
           <div id="question-picker" class="question-picker" hidden>
@@ -778,19 +199,13 @@
                 <p class="question-picker-label">SELECT QUESTION</p>
                 <button id="question-picker-close" type="button">×</button>
               </div>
-
               <div id="question-number-grid" class="question-number-grid"></div>
-
-              <div id="question-preview" class="question-preview">
-                <span class="question-preview-placeholder"></span>
-              </div>
+              <div id="question-preview" class="question-preview"><span class="question-preview-placeholder"></span></div>
             </div>
           </div>
-
           <button id="start-button" class="primary" type="button">START</button>
         </div>
       </section>
-
       <section id="game-screen" class="screen">
         <div class="game-top">
           <div class="eyebrow">INDEFINITE INTEGRAL</div>
@@ -801,37 +216,28 @@
         </div>
         <div class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
         <p id="course-progress" class="course-progress" hidden></p>
-
         <div class="question-area">
           <p class="question-label">次の不定積分を求めよ。</p>
-          <div id="question-math" class="question-math">
-            <span class="placeholder">問題はまだ登録されていません。</span>
-          </div>
+          <div id="question-math" class="question-math"><span class="placeholder">問題はまだ登録されていません。</span></div>
         </div>
-
         <button id="solved-button" class="primary submit" type="button">解答を見る</button>
       </section>
-
       <section id="result-screen" class="screen">
         <div class="result">
           <h2 id="result-title" class="result-title">TIME UP</h2>
-
           <p class="result-message" id="result-message"></p>
-          <div class="result-time" id="result-time">00:00<small>TIME REMAINING</small>
-          </div>
+          <div class="result-time" id="result-time">00:00<small>TIME REMAINING</small></div>
           <div id="result-answer" class="result-answer">
             <p class="answer-label">MODEL ANSWER</p>
             <div id="correct-answer">—</div>
             <p id="result-substitution" class="review-note"></p>
           </div>
-
           <div class="result-actions">
             <button id="retry-button" class="primary" type="button">BACK TO TITLE</button>
             <button id="review-button" class="secondary" type="button">REVIEW SOLUTION</button>
           </div>
         </div>
       </section>
-
       <section id="review-screen" class="screen">
         <div class="review">
           <div class="review-head">
@@ -844,271 +250,50 @@
             <p class="answer-label">QUESTION</p>
             <div id="review-question" class="review-math"></div>
           </div>
-
           <div class="review-card">
             <p class="answer-label">MODEL ANSWER</p>
             <div id="review-model-answer" class="review-math"></div>
             <p id="review-substitution" class="review-note"></p>
           </div>
-
           <details class="review-steps" open>
-            <summary>SOLUTION PROCESS　／　解答過程</summary>
+            <summary>SOLUTION PROCESS</summary>
             <div id="review-steps" class="review-step-body"></div>
           </details>
-
-          <button id="review-back-button" class="primary" type="button">
-            BACK TO RESULT
-          </button>
+          <button id="review-back-button" class="primary" type="button">BACK TO RESULT</button>
         </div>
       </section>
     </main>
-
     <footer>∫60sec.dx &nbsp; / &nbsp; INTEGRAL SIXTY</footer>
   </div>
 
   <script>
-    const QUESTION_TYPES = Object.freeze({
-      INDEFINITE: "indefinite",
-      DEFINITE: "definite"
-    });
+    const QUESTION_TYPES = Object.freeze({ INDEFINITE: "indefinite", DEFINITE: "definite" });
 
-    // 問題文・模範解答・置換・解答過程を一元管理
     const QUESTIONS = [
-      {
-        id: 1, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\sin x\\cos^2 x",
-        answerTex: "-\\frac{1}{3}\\cos^3 x",
-        steps: [
-          "\\int \\sin x\\cos^2 x\\,dx",
-          "\\cos x=u\\quad とおく\\quad du=-\\sin x\\,dx",
-          "=-\\int u^2\\,du",
-          "=-\\frac{1}{3}u^3",
-          "=-\\frac{1}{3}\\cos^3 x+C"
-        ]
-      },
-      {
-        id: 2, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "x\\cdot 2^x",
-        answerTex: "\\frac{x2^x}{\\log 2}-\\frac{2^x}{(\\log 2)^2}",
-        steps: [
-          "\\int x2^x\\,dx=\\int x\\left(\\frac{2^x}{\\log 2}\\right)'dx",
-          "=\\frac{x2^x}{\\log 2}-\\int\\frac{2^x}{\\log 2}\\,dx",
-          "=\\frac{x2^x}{\\log 2}-\\frac{2^x}{(\\log 2)^2}+C"
-        ]
-      },
-      {
-        id: 3, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\log\\left(x+\\sqrt{x^2+1}\\right)",
-        answerTex: "x\\log\\left(x+\\sqrt{x^2+1}\\right)-\\sqrt{x^2+1}",
-        steps: [
-          "\\int\\log\\left(x+\\sqrt{x^2+1}\\right)dx",
-          "=x\\log\\left(x+\\sqrt{x^2+1}\\right)-\\int\\frac{x\\left(1+\\frac{x}{\\sqrt{x^2+1}}\\right)}{x+\\sqrt{x^2+1}}dx",
-          "=x\\log\\left(x+\\sqrt{x^2+1}\\right)-\\int\\frac{x}{\\sqrt{x^2+1}}dx",
-          "=x\\log\\left(x+\\sqrt{x^2+1}\\right)-\\sqrt{x^2+1}+C"
-        ]
-      },
-      {
-        id: 4, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{x}{\\sqrt{x+1}}",
-        answerTex: "\\frac{2}{3}(x+1)\\sqrt{x+1}-2\\sqrt{x+1}",
-        steps: [
-          "\\int\\frac{x}{\\sqrt{x+1}}dx",
-          "=\\int\\frac{x+1-1}{\\sqrt{x+1}}dx",
-          "=\\int\\left\\{(x+1)^{\\frac12}-(x+1)^{-\\frac12}\\right\\}dx",
-          "=\\frac23(x+1)\\sqrt{x+1}-2\\sqrt{x+1}+C"
-        ]
-      },
-      {
-        id: 5, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\tan^2 x",
-        answerTex: "\\tan x-x",
-        steps: [
-          "\\int\\tan^2x\\,dx=\\int\\left(\\frac{1}{\\cos^2x}-1\\right)dx",
-          "=\\tan x-x+C"
-        ]
-      },
-      {
-        id: 6, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\sin 2x\\sqrt{\\cos^2 x+1}",
-        answerTex: "-\\frac{1}{3\\sqrt2}(3+\\cos2x)\\sqrt{3+\\cos2x}",
-        steps: [
-          "\\int\\sin2x\\sqrt{\\cos^2x+1}\\,dx",
-          "=\\frac{1}{\\sqrt2}\\int\\sin2x\\sqrt{3+\\cos2x}\\,dx",
-          "=-\\frac{1}{\\sqrt2}\\cdot\\frac23(3+\\cos2x)^{\\frac32}\\cdot\\frac12",
-          "=-\\frac{1}{3\\sqrt2}(3+\\cos2x)\\sqrt{3+\\cos2x}+C"
-        ]
-      },
-      {
-        id: 7, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\sin^5 x",
-        answerTex: "-\\cos x+\\frac23\\cos^3x-\\frac15\\cos^5x",
-        steps: [
-          "\\int\\sin^5x\\,dx=\\int(1-\\cos^2x)^2\\sin x\\,dx",
-          "=\\int(\\sin x-2\\cos^2x\\sin x+\\cos^4x\\sin x)dx",
-          "=-\\cos x+\\frac23\\cos^3x-\\frac15\\cos^5x+C"
-        ]
-      },
-      {
-        id: 8, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{1}{\\sqrt{4-x^2}}",
-        answerTex: "\\theta",
-        substitution: "x=2\\sin\\theta",
-        steps: [
-          "x=2\\sin\\theta\\quad とおく\\quad dx=2\\cos\\theta\\,d\\theta",
-          "\\int\\frac{1}{\\sqrt{4-x^2}}dx",
-          "=\\int\\frac{1}{2\\sqrt{1-\\sin^2\\theta}}\\cdot2\\cos\\theta\\,d\\theta",
-          "=\\int d\\theta",
-          "=\\theta+C"
-        ]
-      },
-      {
-        id: 9, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{1}{1+\\sin x}",
-        answerTex: "\\tan x-\\frac{1}{\\cos x}",
-        steps: [
-          "\\int\\frac{dx}{1+\\sin x}=\\int\\frac{1-\\sin x}{1-\\sin^2x}dx",
-          "=\\int\\frac{1-\\sin x}{\\cos^2x}dx",
-          "=\\int\\left(\\frac{1}{\\cos^2x}-\\frac{\\sin x}{\\cos^2x}\\right)dx",
-          "=\\tan x-\\frac{1}{\\cos x}+C"
-        ]
-      },
-      {
-        id: 10, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{x}{\\sqrt{x^2+9}}",
-        answerTex: "\\sqrt{x^2+9}",
-        steps: [
-          "\\int\\frac{x}{\\sqrt{x^2+9}}dx",
-          "=2(x^2+9)^{\\frac12}\\cdot\\frac12",
-          "=\\sqrt{x^2+9}+C"
-        ]
-      },
-      {
-        id: 11, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "2x^3e^{x^2}",
-        answerTex: "te^t-e^t",
-        substitution: "t=x^2",
-        steps: [
-          "x^2=t\\quad とおく\\quad 2x\\,dx=dt",
-          "\\int2x^3e^{x^2}dx=\\int te^t\\,dt",
-          "=\\int t(e^t)'dt",
-          "=te^t-\\int e^t dt",
-          "=te^t-e^t+C"
-        ]
-      },
-      {
-        id: 12, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{e^{-x}}{e^x+e^{-x}}",
-        answerTex: "-\\frac12\\log(1+e^{-2x})",
-        steps: [
-          "\\int\\frac{e^{-x}}{e^x+e^{-x}}dx=\\int\\frac{e^{-2x}}{1+e^{-2x}}dx",
-          "=-\\frac12\\log(1+e^{-2x})+C"
-        ]
-      },
-      {
-        id: 13, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{e^x-e^{-x}}{e^x+e^{-x}}",
-        answerTex: "\\log(e^x+e^{-x})",
-        steps: [
-          "\\int\\frac{e^x-e^{-x}}{e^x+e^{-x}}dx",
-          "=\\log(e^x+e^{-x})+C"
-        ]
-      },
-      {
-        id: 14, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "x(\\log x)^2",
-        answerTex: "\\frac12x^2(\\log x)^2-\\frac12x^2\\log x+\\frac14x^2",
-        steps: [
-          "\\int x(\\log x)^2dx=\\int\\left(\\frac12x^2\\right)'(\\log x)^2dx",
-          "=\\frac12x^2(\\log x)^2-\\int x\\log x\\,dx",
-          "=\\frac12x^2(\\log x)^2-\\frac12x^2\\log x+\\frac12\\int x\\,dx",
-          "=\\frac12x^2(\\log x)^2-\\frac12x^2\\log x+\\frac14x^2+C"
-        ]
-      },
-      {
-        id: 15, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{1}{2x^2+3}",
-        answerTex: "\\frac{1}{\\sqrt6}\\theta",
-        substitution: "x=\\sqrt{\\frac{3}{2}}\\tan\\theta",
-        steps: [
-          "x=\\sqrt{\\frac32}\\tan\\theta\\quad とおく\\quad dx=\\sqrt{\\frac32}\\frac{1}{\\cos^2\\theta}d\\theta",
-          "\\int\\frac{dx}{2x^2+3}",
-          "=\\frac{1}{\\sqrt6}\\int d\\theta",
-          "=\\frac{1}{\\sqrt6}\\theta+C"
-        ]
-      },
-      {
-        id: 16, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{1}{4-x^2}",
-        answerTex: "\\frac14\\log\\left|\\frac{2+x}{2-x}\\right|",
-        steps: [
-          "\\int\\frac{dx}{4-x^2}=\\frac14\\int\\left(\\frac{1}{2-x}+\\frac{1}{2+x}\\right)dx",
-          "=\\frac14\\{-\\log|2-x|+\\log|2+x|\\}",
-          "=\\frac14\\log\\left|\\frac{2+x}{2-x}\\right|+C"
-        ]
-      },
-      {
-        id: 17, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{1}{(x-1)\\sqrt{x+1}}",
-        answerTex: "\\frac{1}{\\sqrt2}\\log\\left|\\frac{t-\\sqrt2}{t+\\sqrt2}\\right|",
-        substitution: "t=\\sqrt{x+1}",
-        steps: [
-          "\\sqrt{x+1}=t\\quad とおく\\quad x=t^2-1,\\quad dx=2t\\,dt",
-          "=\\int\\frac{2}{t^2-2}dt",
-          "=\\int\\frac{2}{(t+\\sqrt2)(t-\\sqrt2)}dt",
-          "=\\frac{1}{\\sqrt2}\\int\\left(\\frac{1}{t-\\sqrt2}-\\frac{1}{t+\\sqrt2}\\right)dt",
-          "=\\frac{1}{\\sqrt2}\\log\\left|\\frac{t-\\sqrt2}{t+\\sqrt2}\\right|+C"
-        ]
-      },
-      {
-        id: 18, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{1}{x^2+x+1}",
-        answerTex: "\\frac{2}{\\sqrt3}\\theta",
-        substitution: "x+\\frac{1}{2}=\\frac{\\sqrt{3}}{2}\\tan\\theta",
-        steps: [
-          "\\int\\frac{dx}{x^2+x+1}=\\int\\frac{dx}{(x+\\frac12)^2+\\frac34}",
-          "x+\\frac12=\\frac{\\sqrt3}{2}\\tan\\theta\\quad とおく",
-          "dx=\\frac{\\sqrt3}{2}\\frac{1}{\\cos^2\\theta}d\\theta",
-          "=\\int\\frac{2}{\\sqrt3}d\\theta",
-          "=\\frac{2}{\\sqrt3}\\theta+C"
-        ]
-      },
-      {
-        id: 19, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{1}{\\sin x}",
-        answerTex: "\\frac12\\log\\left|\\frac{1-\\cos x}{1+\\cos x}\\right|",
-        steps: [
-          "\\int\\frac{dx}{\\sin x}=\\int\\frac{\\sin x}{\\sin^2x}dx",
-          "=\\int\\frac{\\sin x}{(1-\\cos x)(1+\\cos x)}dx",
-          "=\\frac12\\int\\left(\\frac{\\sin x}{1+\\cos x}+\\frac{\\sin x}{1-\\cos x}\\right)dx",
-          "=\\frac12\\{-\\log|1+\\cos x|+\\log|1-\\cos x|\\}",
-          "=\\frac12\\log\\left|\\frac{1-\\cos x}{1+\\cos x}\\right|+C"
-        ]
-      },
-      {
-        id: 20, type: QUESTION_TYPES.INDEFINITE, variable: "x",
-        expression: "\\frac{1}{\\sin^2 x}",
-        answerTex: "-\\frac{1}{\\tan x}",
-        steps: [
-          "\\int\\frac{dx}{\\sin^2x}=-\\frac{1}{\\tan x}+C"
-        ]
-      }
+      { id: 1, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\sin x\\cos^2 x", answerTex: "-\\frac{1}{3}\\cos^3 x", steps: ["\\int \\sin x\\cos^2 x\\,dx", "\\cos x=u\\quad とおく\\quad du=-\\sin x\\,dx", "=-\\int u^2\\,du", "=-\\frac{1}{3}u^3", "=-\\frac{1}{3}\\cos^3 x+C"] },
+      { id: 2, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "x\\cdot 2^x", answerTex: "\\frac{x2^x}{\\log 2}-\\frac{2^x}{(\\log 2)^2}", steps: ["\\int x2^x\\,dx=\\int x\\left(\\frac{2^x}{\\log 2}\\right)'dx", "=\\frac{x2^x}{\\log 2}-\\int\\frac{2^x}{\\log 2}\\,dx", "=\\frac{x2^x}{\\log 2}-\\frac{2^x}{(\\log 2)^2}+C"] },
+      { id: 3, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\log\\left(x+\\sqrt{x^2+1}\\right)", answerTex: "x\\log\\left(x+\\sqrt{x^2+1}\\right)-\\sqrt{x^2+1}", steps: ["\\int\\log\\left(x+\\sqrt{x^2+1}\\right)dx", "=x\\log\\left(x+\\sqrt{x^2+1}\\right)-\\int\\frac{x\\left(1+\\frac{x}{\\sqrt{x^2+1}}\\right)}{x+\\sqrt{x^2+1}}dx", "=x\\log\\left(x+\\sqrt{x^2+1}\\right)-\\int\\frac{x}{\\sqrt{x^2+1}}dx", "=x\\log\\left(x+\\sqrt{x^2+1}\\right)-\\sqrt{x^2+1}+C"] },
+      { id: 4, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{x}{\\sqrt{x+1}}", answerTex: "\\frac{2}{3}(x+1)\\sqrt{x+1}-2\\sqrt{x+1}", steps: ["\\int\\frac{x}{\\sqrt{x+1}}dx", "=\\int\\frac{x+1-1}{\\sqrt{x+1}}dx", "=\\int\\left\\{(x+1)^{\\frac12}-(x+1)^{-\\frac12}\\right\\}dx", "=\\frac23(x+1)\\sqrt{x+1}-2\\sqrt{x+1}+C"] },
+      { id: 5, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\tan^2 x", answerTex: "\\tan x-x", steps: ["\\int\\tan^2x\\,dx=\\int\\left(\\frac{1}{\\cos^2x}-1\\right)dx", "=\\tan x-x+C"] },
+      { id: 6, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\sin 2x\\sqrt{\\cos^2 x+1}", answerTex: "-\\frac{1}{3\\sqrt2}(3+\\cos2x)\\sqrt{3+\\cos2x}", steps: ["\\int\\sin2x\\sqrt{\\cos^2x+1}\\,dx", "=\\frac{1}{\\sqrt2}\\int\\sin2x\\sqrt{3+\\cos2x}\\,dx", "=-\\frac{1}{\\sqrt2}\\cdot\\frac23(3+\\cos2x)^{\\frac32}\\cdot\\frac12", "=-\\frac{1}{3\\sqrt2}(3+\\cos2x)\\sqrt{3+\\cos2x}+C"] },
+      { id: 7, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\sin^5 x", answerTex: "-\\cos x+\\frac23\\cos^3x-\\frac15\\cos^5x", steps: ["\\int\\sin^5x\\,dx=\\int(1-\\cos^2x)^2\\sin x\\,dx", "=\\int(\\sin x-2\\cos^2x\\sin x+\\cos^4x\\sin x)dx", "=-\\cos x+\\frac23\\cos^3x-\\frac15\\cos^5x+C"] },
+      { id: 8, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{1}{\\sqrt{4-x^2}}", answerTex: "\\theta", substitution: "x=2\\sin\\theta", steps: ["x=2\\sin\\theta\\quad とおく\\quad dx=2\\cos\\theta\\,d\\theta", "\\int\\frac{1}{\\sqrt{4-x^2}}dx", "=\\int\\frac{1}{2\\sqrt{1-\\sin^2\\theta}}\\cdot2\\cos\\theta\\,d\\theta", "=\\int d\\theta", "=\\theta+C"] },
+      { id: 9, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{1}{1+\\sin x}", answerTex: "\\tan x-\\frac{1}{\\cos x}", steps: ["\\int\\frac{dx}{1+\\sin x}=\\int\\frac{1-\\sin x}{1-\\sin^2x}dx", "=\\int\\frac{1-\\sin x}{\\cos^2x}dx", "=\\int\\left(\\frac{1}{\\cos^2x}-\\frac{\\sin x}{\\cos^2x}\\right)dx", "=\\tan x-\\frac{1}{\\cos x}+C"] },
+      { id: 10, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{x}{\\sqrt{x^2+9}}", answerTex: "\\sqrt{x^2+9}", steps: ["\\int\\frac{x}{\\sqrt{x^2+9}}dx", "=2(x^2+9)^{\\frac12}\\cdot\\frac12", "=\\sqrt{x^2+9}+C"] },
+      { id: 11, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "2x^3e^{x^2}", answerTex: "te^t-e^t", substitution: "t=x^2", steps: ["x^2=t\\quad とおく\\quad 2x\\,dx=dt", "\\int2x^3e^{x^2}dx=\\int te^t\\,dt", "=\\int t(e^t)'dt", "=te^t-\\int e^t dt", "=te^t-e^t+C"] },
+      { id: 12, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{e^{-x}}{e^x+e^{-x}}", answerTex: "-\\frac12\\log(1+e^{-2x})", steps: ["\\int\\frac{e^{-x}}{e^x+e^{-x}}dx=\\int\\frac{e^{-2x}}{1+e^{-2x}}dx", "=-\\frac12\\log(1+e^{-2x})+C"] },
+      { id: 13, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{e^x-e^{-x}}{e^x+e^{-x}}", answerTex: "\\log(e^x+e^{-x})", steps: ["\\int\\frac{e^x-e^{-x}}{e^x+e^{-x}}dx", "=\\log(e^x+e^{-x})+C"] },
+      { id: 14, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "x(\\log x)^2", answerTex: "\\frac12x^2(\\log x)^2-\\frac12x^2\\log x+\\frac14x^2", steps: ["\\int x(\\log x)^2dx=\\int\\left(\\frac12x^2\\right)'(\\log x)^2dx", "=\\frac12x^2(\\log x)^2-\\int x\\log x\\,dx", "=\\frac12x^2(\\log x)^2-\\frac12x^2\\log x+\\frac12\\int x\\,dx", "=\\frac12x^2(\\log x)^2-\\frac12x^2\\log x+\\frac14x^2+C"] },
+      { id: 15, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{1}{2x^2+3}", answerTex: "\\frac{1}{\\sqrt6}\\theta", substitution: "x=\\sqrt{\\frac{3}{2}}\\tan\\theta", steps: ["x=\\sqrt{\\frac32}\\tan\\theta\\quad とおく\\quad dx=\\sqrt{\\frac32}\\frac{1}{\\cos^2\\theta}d\\theta", "\\int\\frac{dx}{2x^2+3}", "=\\frac{1}{\\sqrt6}\\int d\\theta", "=\\frac{1}{\\sqrt6}\\theta+C"] },
+      { id: 16, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{1}{4-x^2}", answerTex: "\\frac14\\log\\left|\\frac{2+x}{2-x}\\right|", steps: ["\\int\\frac{dx}{4-x^2}=\\frac14\\int\\left(\\frac{1}{2-x}+\\frac{1}{2+x}\\right)dx", "=\\frac14\\{-\\log|2-x|+\\log|2+x|\\}", "=\\frac14\\log\\left|\\frac{2+x}{2-x}\\right|+C"] },
+      { id: 17, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{1}{(x-1)\\sqrt{x+1}}", answerTex: "\\frac{1}{\\sqrt2}\\log\\left|\\frac{t-\\sqrt2}{t+\\sqrt2}\\right|", substitution: "t=\\sqrt{x+1}", steps: ["\\sqrt{x+1}=t\\quad とおく\\quad x=t^2-1,\\quad dx=2t\\,dt", "=\\int\\frac{2}{t^2-2}dt", "=\\int\\frac{2}{(t+\\sqrt2)(t-\\sqrt2)}dt", "=\\frac{1}{\\sqrt2}\\int\\left(\\frac{1}{t-\\sqrt2}-\\frac{1}{t+\\sqrt2}\\right)dt", "=\\frac{1}{\\sqrt2}\\log\\left|\\frac{t-\\sqrt2}{t+\\sqrt2}\\right|+C"] },
+      { id: 18, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{1}{x^2+x+1}", answerTex: "\\frac{2}{\\sqrt3}\\theta", substitution: "x+\\frac{1}{2}=\\frac{\\sqrt{3}}{2}\\tan\\theta", steps: ["\\int\\frac{dx}{x^2+x+1}=\\int\\frac{dx}{(x+\\frac12)^2+\\frac34}", "x+\\frac12=\\frac{\\sqrt3}{2}\\tan\\theta\\quad とおく", "dx=\\frac{\\sqrt3}{2}\\frac{1}{\\cos^2\\theta}d\\theta", "=\\int\\frac{2}{\\sqrt3}d\\theta", "=\\frac{2}{\\sqrt3}\\theta+C"] },
+      { id: 19, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{1}{\\sin x}", answerTex: "\\frac12\\log\\left|\\frac{1-\\cos x}{1+\\cos x}\\right|", steps: ["\\int\\frac{dx}{\\sin x}=\\int\\frac{\\sin x}{\\sin^2x}dx", "=\\int\\frac{\\sin x}{(1-\\cos x)(1+\\cos x)}dx", "=\\frac12\\int\\left(\\frac{\\sin x}{1+\\cos x}+\\frac{\\sin x}{1-\\cos x}\\right)dx", "=\\frac12\\{-\\log|1+\\cos x|+\\log|1-\\cos x|\\}", "=\\frac12\\log\\left|\\frac{1-\\cos x}{1+\\cos x}\\right|+C"] },
+      { id: 20, type: QUESTION_TYPES.INDEFINITE, variable: "x", expression: "\\frac{1}{\\sin^2 x}", answerTex: "-\\frac{1}{\\tan x}", steps: ["\\int\\frac{dx}{\\sin^2x}=-\\frac{1}{\\tan x}+C"] }
     ];
 
     const state = {
-      currentQuestion: null,
-      remaining: 60,
-      timerId: null,
-      startedAt: null,
-      courseStartedAt: null,
-      running: false,
-      courseActive: false,
-      courseQuestions: [],
-      courseIndex: -1,
-      courseSolved: 0,
-      courseTimedOut: 0,
-      courseLength: "1",
-      selectedQuestionId: null,
-      completedCourse: false
+      currentQuestion: null, remaining: 60, timerId: null, startedAt: null, courseStartedAt: null, running: false, courseActive: false, courseQuestions: [], courseIndex: -1, courseSolved: 0, courseTimedOut: 0, courseLength: "1", selectedQuestionId: null, completedCourse: false
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1118,64 +303,38 @@
       result: { src: "audio/0328_サンドボックスルーム.mp3", label: "サンドボックスルーム ／ BGMemon" }
     };
 
-    const SE_TRACKS = {
-      cursor: "audio/カーソル移動5.mp3",
-      cancel: "audio/キャンセル5.mp3",
-      course: "audio/キャンセル7.mp3",
-      finish: "audio/決定ボタンを押す33.mp3"
-    };
+    const SE_TRACKS = { cursor: "audio/カーソル移動5.mp3", cancel: "audio/キャンセル5.mp3", course: "audio/キャンセル7.mp3", finish: "audio/決定ボタンを押す33.mp3" };
 
-    const DEFAULT_SOUND_SETTINGS = {
-      bgmEnabled: true,
-      bgmVolume: 25,
-      seEnabled: true,
-      seVolume: 45
-    };
+    const DEFAULT_SOUND_SETTINGS = { bgmEnabled: true, bgmVolume: 25, seEnabled: true, seVolume: 45 };
 
     function loadSoundSettings() {
       try {
-        const saved = JSON.parse(
-          localStorage.getItem("integral60_sound_settings")
-        );
-
-        return {
-          ...DEFAULT_SOUND_SETTINGS,
-          ...(saved || {})
-        };
+        const saved = JSON.parse(localStorage.getItem("integral60_sound_settings"));
+        return { ...DEFAULT_SOUND_SETTINGS, ...(saved || {}) };
       } catch {
         return { ...DEFAULT_SOUND_SETTINGS };
       }
     }
 
     let soundSettings = loadSoundSettings();
-
     let currentBgmKey = null;
     let bgmFadeTimer = null;
     let bgmRequestId = 0;
     let audioUnlocked = false;
-
     const bgmPlayer = $("bgm-player");
 
     function playSE(key) {
       if (!soundSettings.seEnabled) return;
-
       const src = SE_TRACKS[key];
       if (!src) return;
-
       const player = new Audio(src);
       player.volume = soundSettings.seVolume / 100;
-
-      player.play().catch(error => {
-        console.warn("SE playback failed:", error);
-      });
+      player.play().catch(error => { console.warn("SE playback failed:", error); });
     }
 
     function saveSoundSettings() {
       try {
-        localStorage.setItem(
-          "integral60_sound_settings",
-          JSON.stringify(soundSettings)
-        );
+        localStorage.setItem("integral60_sound_settings", JSON.stringify(soundSettings));
       } catch (error) {
         console.warn("Sound settings could not be saved:", error);
       }
@@ -1184,19 +343,12 @@
     function applySoundSettings() {
       $("bgm-enabled").checked = soundSettings.bgmEnabled;
       $("bgm-volume").value = soundSettings.bgmVolume;
-      $("bgm-volume-value").textContent =
-        `${soundSettings.bgmVolume}%`;
-
+      $("bgm-volume-value").textContent = `${soundSettings.bgmVolume}%`;
       $("se-enabled").checked = soundSettings.seEnabled;
       $("se-volume").value = soundSettings.seVolume;
-      $("se-volume-value").textContent =
-        `${soundSettings.seVolume}%`;
-
-      if (soundSettings.bgmEnabled && !bgmPlayer.paused) {
-        bgmPlayer.volume = soundSettings.bgmVolume / 100;
-      } else if (!soundSettings.bgmEnabled) {
-        bgmPlayer.volume = 0;
-      }
+      $("se-volume-value").textContent = `${soundSettings.seVolume}%`;
+      if (soundSettings.bgmEnabled && !bgmPlayer.paused) bgmPlayer.volume = soundSettings.bgmVolume / 100;
+      else if (!soundSettings.bgmEnabled) bgmPlayer.volume = 0;
     }
 
     function stopBgmFade() {
@@ -1208,23 +360,15 @@
 
     function fadeBgmTo(target, done) {
       stopBgmFade();
-
       const start = bgmPlayer.volume;
       const steps = 20;
       let step = 0;
-
       bgmFadeTimer = setInterval(() => {
         step++;
-
-        bgmPlayer.volume =
-          Math.max(0, Math.min(1,
-            start + (target - start) * step / steps
-          ));
-
+        bgmPlayer.volume = Math.max(0, Math.min(1, start + (target - start) * step / steps));
         if (step >= steps) {
           stopBgmFade();
           bgmPlayer.volume = target;
-
           if (done) done();
         }
       }, 25);
@@ -1233,151 +377,92 @@
     async function switchBgm(key) {
       const requestId = ++bgmRequestId;
       const track = BGM_TRACKS[key];
-
       if (!track || !audioUnlocked) return;
-
       $("bgm-track-name").textContent = track.label;
-
       if (!soundSettings.bgmEnabled) {
         stopBgmFade();
         bgmPlayer.pause();
         currentBgmKey = key;
         return;
       }
-
       const targetVolume = soundSettings.bgmVolume / 100;
-
-  // 同じ曲なら再スタートせず音量だけ調整
-      if (
-        currentBgmKey === key &&
-        !bgmPlayer.paused
-      ) {
+      if (currentBgmKey === key && !bgmPlayer.paused) {
         fadeBgmTo(targetVolume);
         return;
       }
-
-      // 現在の曲をフェードアウトしてから切り替える
       fadeBgmTo(0, async () => {
         if (requestId !== bgmRequestId) return;
-
         bgmPlayer.pause();
         bgmPlayer.src = track.src;
         bgmPlayer.load();
-
         currentBgmKey = key;
-
         try {
           bgmPlayer.volume = 0;
           await bgmPlayer.play();
-
-          if (requestId === bgmRequestId) {
-            fadeBgmTo(targetVolume);
-          }
+          if (requestId === bgmRequestId) fadeBgmTo(targetVolume);
         } catch (error) {
           console.warn("BGM playback failed:", error);
         }
       });
     }
-
     function unlockAndStartBgm() {
       audioUnlocked = true;
-
-      const activeScreen =
-        document.querySelector(".screen.active");
-
+      const activeScreen = document.querySelector(".screen.active");
       const id = activeScreen?.id || "start-screen";
-
-      const key =
-        id === "game-screen" ? "game" :
-        id === "result-screen" || id === "review-screen"
-          ? "result"
-          : "title";
-
+      const key = id === "game-screen" ? "game" : id === "result-screen" || id === "review-screen" ? "result" : "title";
       switchBgm(key);
     }
 
     function connectSoundSettings() {
       const panel = $("sound-settings-panel");
       const openButton = $("sound-settings-button");
-
       openButton.addEventListener("click", () => {
         const willOpen = panel.hidden;
-
         panel.hidden = !willOpen;
-
-        openButton.setAttribute(
-          "aria-expanded",
-          String(willOpen)
-        );
-
+        openButton.setAttribute("aria-expanded", String(willOpen));
         playSE(willOpen ? "cursor" : "cancel");
         unlockAndStartBgm();
       });
-
       $("sound-settings-close").addEventListener("click", () => {
         panel.hidden = true;
         openButton.setAttribute("aria-expanded", "false");
         playSE("cancel");
       });
-
       $("bgm-enabled").addEventListener("change", event => {
         soundSettings.bgmEnabled = event.target.checked;
         saveSoundSettings();
-
-        if (soundSettings.bgmEnabled) {
-          unlockAndStartBgm();
-        } else {
-          ++bgmRequestId;
-          stopBgmFade();
-          bgmPlayer.pause();
-        }
-
+        if (soundSettings.bgmEnabled) unlockAndStartBgm();
+        else { ++bgmRequestId; stopBgmFade(); bgmPlayer.pause(); }
         applySoundSettings();
       });
-
       $("bgm-volume").addEventListener("input", event => {
         soundSettings.bgmVolume = Number(event.target.value);
         saveSoundSettings();
         applySoundSettings();
       });
-
       $("se-enabled").addEventListener("change", event => {
         soundSettings.seEnabled = event.target.checked;
         saveSoundSettings();
       });
-
       $("se-volume").addEventListener("input", event => {
         soundSettings.seVolume = Number(event.target.value);
         saveSoundSettings();
         applySoundSettings();
       });
-
       applySoundSettings();
     }
 
     function chooseCourseLength(length) {
       playSE("course");
       state.courseLength = String(length);
-
-      document.querySelectorAll(".course-option").forEach(button => {
-        button.classList.toggle(
-          "selected",
-          button.dataset.course === state.courseLength
-        );
-      });
-
-      $("question-picker").hidden =
-        state.courseLength !== "select";
-
+      document.querySelectorAll(".course-option").forEach(button => button.classList.toggle("selected", button.dataset.course === state.courseLength));
+      $("question-picker").hidden = state.courseLength !== "select";
       updateStartAvailability();
     }
 
     function getQuestionIntegralTex(question) {
       const expression = /^\\frac\{1\}\{(.+)\}$/.test(question.expression)
-        ? question.expression.replace(
-            /^\\frac\{1\}\{(.+)\}$/,
-            "\\frac{d" + question.variable + "}{$1}"
-          )
+        ? question.expression.replace(/^\\frac\{1\}\{(.+)\}$/, "\\frac{d" + question.variable + "}{$1}")
         : question.expression + "\\," + "d" + question.variable;
       return `\\int ${expression}`;
     }
@@ -1385,69 +470,38 @@
     function createQuestionPicker() {
       const grid = $("question-number-grid");
       grid.innerHTML = "";
-
       QUESTIONS.forEach(question => {
         const button = document.createElement("button");
-
         button.type = "button";
         button.className = "question-number-button";
         button.textContent = String(question.id).padStart(2, "0");
-
         button.dataset.questionId = question.id;
-
         button.addEventListener("mouseenter", () => {
           const preview = $("question-preview");
           preview.classList.remove("active");
           preview.innerHTML = "";
-
-          renderMath(
-            preview,
-            getQuestionIntegralTex(question),
-            true
-          );
+          renderMath(preview, getQuestionIntegralTex(question), true);
           preview.classList.add("active");
         });
-
         button.addEventListener("mouseleave", () => {
           if (document.activeElement !== button) {
-            $("question-preview").innerHTML =
-              '<span class="question-preview-placeholder"></span>';
+            $("question-preview").innerHTML = '<span class="question-preview-placeholder"></span>';
             $("question-preview").classList.remove("active");
           }
         });
-
         button.addEventListener("focus", () => {
           const preview = $("question-preview");
-
           preview.hidden = false;
           preview.innerHTML = "";
-
-          renderMath(
-            preview,
-            getQuestionIntegralTex(question),
-            true
-          );
+          renderMath(preview, getQuestionIntegralTex(question), true);
         });
-
-        button.addEventListener("blur", () => {
-          $("question-preview").hidden = true;
-        });
-
+        button.addEventListener("blur", () => { $("question-preview").hidden = true; });
         button.addEventListener("click", () => {
           playSE("cursor");
-
           state.selectedQuestionId = question.id;
-
-          grid.querySelectorAll(".question-number-button").forEach(item => {
-            item.classList.toggle(
-              "selected",
-              Number(item.dataset.questionId) === state.selectedQuestionId
-            );
-          });
-
+          grid.querySelectorAll(".question-number-button").forEach(item => item.classList.toggle("selected", Number(item.dataset.questionId) === state.selectedQuestionId));
           updateStartAvailability();
         });
-
         button.dataset.questionId = question.id;
         grid.appendChild(button);
       });
@@ -1462,34 +516,18 @@
     });
 
     connectSoundSettings();
-    document.querySelectorAll(".course-option").forEach(button => {
-      button.classList.toggle(
-        "selected",
-        button.dataset.course === state.courseLength
-      );
-    });
-
-updateStartAvailability();
+    document.querySelectorAll(".course-option").forEach(button => button.classList.toggle("selected", button.dataset.course === state.courseLength));
+    updateStartAvailability();
 
     function startSelectedCourse() {
       clearTimer();
-
-      if (state.courseLength === "20") {
-        startCourse();
-        return;
-      }
-
+      if (state.courseLength === "20") { startCourse(); return; }
       if (state.courseLength === "select") {
-        const question = QUESTIONS.find(
-          q => q.id === state.selectedQuestionId
-        );
-
+        const question = QUESTIONS.find(q => q.id === state.selectedQuestionId);
         if (!question) return;
-
         startGame(question);
         return;
       }
-
       startGame();
     }
 
@@ -1499,20 +537,12 @@ updateStartAvailability();
 
     function updateStartAvailability() {
       const available = getAvailableQuestions().length;
-
       let canStart = false;
-
-      if (state.courseLength === "20") {
-        canStart = available === 20;
-      } else if (state.courseLength === "select") {
-        canStart = state.selectedQuestionId !== null;
-      } else {
-        canStart = available > 0;
-      }
-
+      if (state.courseLength === "20") canStart = available === 20;
+      else if (state.courseLength === "select") canStart = state.selectedQuestionId !== null;
+      else canStart = available > 0;
       $("start-button").disabled = !canStart;
-      $("start-button").textContent =
-        canStart ? "START" : "SELECT A QUESTION";
+      $("start-button").textContent = canStart ? "START" : "SELECT A QUESTION";
     }
 
     function pickQuestion() {
@@ -1526,51 +556,26 @@ updateStartAvailability();
       if (window.MathJax?.typesetPromise) {
         try { await MathJax.typesetPromise([element]); }
         catch (error) { element.textContent = tex; }
-      } else {
-        element.textContent = tex;
-      }
+      } else element.textContent = tex;
     }
 
     function showScreen(id) {
-      document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.toggle(
-          "active",
-          screen.id === id
-        );
-      });
-
-      const trackKey =
-        id === "game-screen" ? "game" :
-        id === "result-screen" || id === "review-screen"
-          ? "result"
-          : "title";
-
+      document.querySelectorAll(".screen").forEach(screen => screen.classList.toggle("active", screen.id === id));
+      const trackKey = id === "game-screen" ? "game" : id === "result-screen" || id === "review-screen" ? "result" : "title";
       switchBgm(trackKey);
     }
 
     function clearTimer() {
-      if (state.timerId !== null) {
-        clearInterval(state.timerId);
-        state.timerId = null;
-      }
+      if (state.timerId !== null) { clearInterval(state.timerId); state.timerId = null; }
     }
 
     function updateTimerDisplay() {
       const totalSeconds = Math.max(0, Math.ceil(state.remaining));
       const minutes = Math.floor(totalSeconds / 60);
       const seconds = totalSeconds % 60;
-
-      $("timer").textContent =
-        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-
-      $("timer-fill").style.width =
-        `${(state.remaining / 60) * 100}%`;
-
-      $("timer").classList.toggle(
-        "urgent",
-        state.remaining <= 10
-      );
-
+      $("timer").textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      $("timer-fill").style.width = `${(state.remaining / 60) * 100}%`;
+      $("timer").classList.toggle("urgent", state.remaining <= 10);
     }
 
     function startTimer() {
@@ -1584,11 +589,8 @@ updateStartAvailability();
         state.remaining = Math.max(0, 60 - (Date.now() - state.startedAt) / 1000);
         updateTimerDisplay();
         if (state.remaining <= 0) {
-          if (state.courseActive) {
-            finishCourseQuestion("time");
-          } else {
-            finishGame("time");
-          }
+          if (state.courseActive) finishCourseQuestion("time");
+          else finishGame("time");
         }
       }, 100);
     }
@@ -1596,87 +598,44 @@ updateStartAvailability();
     async function beginCountdown(callback) {
       clearTimer();
       state.running = false;
-
       showScreen("game-screen");
-
       $("question-math").innerHTML = "";
       $("timer").textContent = "01:00";
       $("timer-fill").style.width = "100%";
       $("solved-button").disabled = true;
-
       const overlay = $("countdown-overlay");
       const number = $("countdown-number");
-
-      // 最初の数字を先にセット
       number.textContent = "3";
       number.style.animation = "none";
-
-      // カウントダウンを画面全体に表示
       overlay.classList.add("active");
       overlay.style.setProperty("display", "flex", "important");
       overlay.style.setProperty("z-index", "99999", "important");
-
-      // ブラウザに描画する時間を確保
-      await new Promise(resolve => {
-        requestAnimationFrame(() => {
-          requestAnimationFrame(resolve);
-        });
-      });
-
-      // 3 → 2 → 1
+      await new Promise(resolve => { requestAnimationFrame(() => { requestAnimationFrame(resolve); }); });
       for (let count = 3; count >= 1; count--) {
         number.textContent = String(count);
-
         number.style.animation = "none";
         void number.offsetWidth;
         number.style.animation = "countdown-appear 0.8s ease";
-
         await new Promise(resolve => setTimeout(resolve, 1000));
       }
-
       playSE("finish");
-
-      // カウントダウン終了
       overlay.classList.remove("active");
       overlay.style.display = "none";
-
       $("solved-button").disabled = false;
-
-      // 問題表示・タイマースタート
       callback();
     }
 
     function displayQuestion(question, progressText = "") {
       if (!question) return;
       state.currentQuestion = question;
-
       $("question-math").innerHTML = "";
-      renderMath(
-        $("question-math"),
-        `\\int ${
-          /^\\frac\{1\}\{(.+)\}$/.test(question.expression)
-            ? question.expression.replace(
-                /^\\frac\{1\}\{(.+)\}$/,
-                "\\frac{d" + question.variable + "}{$1}"
-              )
-            : question.expression + "\\," + "d" + question.variable
-        }`,
-        true
-      );
-
+      renderMath($("question-math"), `\\int ${/^\\frac\{1\}\{(.+)\}$/.test(question.expression) ? question.expression.replace(/^\\frac\{1\}\{(.+)\}$/, "\\frac{d" + question.variable + "}{$1}") : question.expression + "\\," + "d" + question.variable}`, true);
       document.querySelector(".eyebrow").textContent = "INDEFINITE INTEGRAL";
       $("course-progress").textContent = progressText;
       $("course-progress").hidden = !progressText;
-
       const actionButton = $("solved-button");
-      if (state.courseActive) {
-        actionButton.textContent = state.courseIndex === state.courseQuestions.length - 1
-          ? "CHECK THE ANSWER"
-          : "NEXT INTEGRAL";
-      } else {
-        actionButton.textContent = "CHECK THE ANSWER";
-      }
-
+      if (state.courseActive) actionButton.textContent = state.courseIndex === state.courseQuestions.length - 1 ? "CHECK THE ANSWER" : "NEXT INTEGRAL";
+      else actionButton.textContent = "CHECK THE ANSWER";
       showScreen("game-screen");
       startTimer();
     }
@@ -1692,14 +651,13 @@ updateStartAvailability();
       state.courseIndex = -1;
       state.courseSolved = 0;
       state.courseTimedOut = 0;
-
       const question = selectedQuestion || pickQuestion();
       if (!question) {
         updateStartAvailability();
         showScreen("start-screen");
         return;
       }
-      beginCountdown(() => {displayQuestion(question);});
+      beginCountdown(() => { displayQuestion(question); });
     }
 
     function startCourse() {
@@ -1710,17 +668,14 @@ updateStartAvailability();
         updateStartAvailability();
         return;
       }
-
       clearTimer();
       state.running = false;
       state.currentQuestion = null;
       state.courseQuestions = pool.slice();
       for (let i = state.courseQuestions.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [state.courseQuestions[i], state.courseQuestions[j]] =
-          [state.courseQuestions[j], state.courseQuestions[i]];
+        [state.courseQuestions[i], state.courseQuestions[j]] = [state.courseQuestions[j], state.courseQuestions[i]];
       }
-
       state.courseActive = true;
       state.courseIndex = 0;
       state.courseSolved = 0;
@@ -1728,8 +683,8 @@ updateStartAvailability();
       beginCountdown(() => {
         state.courseStartedAt = Date.now();
         displayCourseQuestion();
-        });
-      }
+      });
+    }
 
     function displayCourseQuestion() {
       const question = state.courseQuestions[state.courseIndex];
@@ -1755,198 +710,110 @@ updateStartAvailability();
       $("retry-button").textContent = "BACK TO TITLE";
       $("course-progress").hidden = true;
       showScreen("result-screen");
-      }
+    }
 
     function revealAnswer() {
-      // running の値だけに依存すると、時間切れ処理との境界で
-      // ボタン操作が無視されるため、表示中の画面と問題の有無で判定する。
       if (!state.currentQuestion || !$("game-screen").classList.contains("active")) return;
-
       if (state.courseActive) {
         clearTimer();
         state.running = false;
         state.courseSolved += 1;
-
-        if (state.courseIndex >= state.courseQuestions.length - 1) {
-          completeCourse();
-        } else {
+        if (state.courseIndex >= state.courseQuestions.length - 1) completeCourse();
+        else {
           state.courseIndex += 1;
           displayCourseQuestion();
         }
         return;
       }
-
       finishGame("solved");
     }
 
     function finishCourseQuestion(reason) {
       if (!state.courseActive || !state.running) return;
-
       state.running = false;
       clearTimer();
       if (reason === "time") playSE("finish");
-
-      if (reason === "time") {
-        state.courseTimedOut += 1;
-      } else {
-        state.courseSolved += 1;
-      }
-
-      if (state.courseIndex >= state.courseQuestions.length - 1) {
-        completeCourse();
-      } else {
-        state.courseIndex += 1;
-        displayCourseQuestion();
-      }
+      if (reason === "time") state.courseTimedOut += 1;
+      else state.courseSolved += 1;
+      if (state.courseIndex >= state.courseQuestions.length - 1) completeCourse();
+      else { state.courseIndex += 1; displayCourseQuestion(); }
     }
 
     function finishGame(reason) {
       if (!state.currentQuestion) return;
       if (reason === "time" && !state.running) return;
       if (reason === "solved" && !$("game-screen").classList.contains("active")) return;
-
       state.running = false;
       clearTimer();
       if (reason === "time") playSE("finish");
-
       $("result-title").textContent = reason === "time" ? "TIME UP" : "RESULT";
       $("result-message").textContent = "";
-
       const totalSeconds = Math.min(60, Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000)));
       const minutes = Math.floor(totalSeconds / 60);
       const seconds = totalSeconds % 60;
-
       $("result-time").hidden = false;
-      $("result-time").innerHTML =
-        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}<small>TIME TAKEN</small>`;
+      $("result-time").innerHTML = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}<small>TIME TAKEN</small>`;
       $("result-answer").hidden = false;
       $("review-button").hidden = false;
       $("review-button").textContent = "REVIEW SOLUTION";
       $("retry-button").textContent = "BACK TO TITLE";
-
       showScreen("result-screen");
-      renderMath(
-        $("correct-answer"),
-        `${state.currentQuestion.answerTex}+C`
-      );
-
+      renderMath($("correct-answer"), `${state.currentQuestion.answerTex}+C`);
       const substitution = state.currentQuestion.substitution;
-
-      $("result-substitution").innerHTML = substitution
-        ? `（\\(${substitution}\\) と置換）`
-        : "";
-
-      if (substitution && window.MathJax?.typesetPromise) {
-        MathJax.typesetPromise([$("result-substitution")]);
-      }
+      $("result-substitution").innerHTML = substitution ? `（\\(${substitution}\\) と置換）` : "";
+      if (substitution && window.MathJax?.typesetPromise) MathJax.typesetPromise([$("result-substitution")]);
     }
 
     async function openReview() {
       const q = state.currentQuestion;
       if (!q) return;
-
       const courseList = $("course-answer-list");
       const reviewCards = document.querySelectorAll("#review-screen .review-card");
       const reviewStepsPanel = document.querySelector("#review-screen .review-steps");
-
-  // 20問コースの振り返り
       if (state.completedCourse) {
         $("review-title").textContent = "ANSWER LIST";
-        $("review-question-number").textContent =
-          "20 QUESTIONS ／ ACTUAL QUESTION ORDER";
-
+        $("review-question-number").textContent = "20 QUESTIONS ／ ACTUAL QUESTION ORDER";
         reviewCards.forEach(card => card.hidden = true);
         reviewStepsPanel.hidden = true;
-
         courseList.style.display = "grid";
         courseList.innerHTML = "";
-
-        // 20問分の解答と置換メモを配置
         state.courseQuestions.forEach((question, i) => {
           const row = document.createElement("div");
           row.className = "course-answer-row";
-
           const number = document.createElement("div");
           number.className = "course-answer-number";
           number.textContent = String(i + 1).padStart(2, "0");
-
           const mathArea = document.createElement("div");
-
-          // 模範解答
           const math = document.createElement("div");
           math.className = "course-answer-math";
           math.innerHTML = `\\(${question.answerTex}+C\\)`;
-
           mathArea.appendChild(math);
-
-          // 置換メモ（置換がある問題のみ）
           if (question.substitution) {
             const substitution = document.createElement("div");
             substitution.className = "course-answer-substitution";
-
-            substitution.innerHTML =
-              `（\\(${question.substitution}\\) と置換）`;
-
+            substitution.innerHTML = `（\\(${question.substitution}\\) と置換）`;
             mathArea.appendChild(substitution);
           }
-
           row.appendChild(number);
           row.appendChild(mathArea);
           courseList.appendChild(row);
         });
-
-        // 数式の描画より先にReview画面へ移動
         showScreen("review-screen");
-
-        // 20問分をまとめて数式描画
         if (window.MathJax?.typesetPromise) {
-          try {
-            await MathJax.typesetPromise([courseList]);
-          } catch (error) {
-            console.error("Review MathJax error:", error);
-          }
+          try { await MathJax.typesetPromise([courseList]); }
+          catch (error) { console.error("Review MathJax error:", error); }
         }
-
         return;
       }
-
-      // 1問コースの振り返り
       $("review-title").textContent = "SOLUTION";
-      $("review-question-number").textContent =
-        `QUESTION ${String(q.id).padStart(2, "0")} / 20`;
-
+      $("review-question-number").textContent = `QUESTION ${String(q.id).padStart(2, "0")} / 20`;
       courseList.style.display = "none";
       reviewCards.forEach(card => card.hidden = false);
       reviewStepsPanel.hidden = false;
-
-      await renderMath(
-        $("review-question"),
-        `\\int ${
-          /^\\frac\{1\}\{(.+)\}$/.test(q.expression)
-            ? q.expression.replace(
-                /^\\frac\{1\}\{(.+)\}$/,
-          "\\frac{d" + q.variable + "}{$1}"
-            )
-          : q.expression + "\\," + "d" + q.variable
-      }`,
-      true
-    );
-
-      await renderMath(
-        $("review-model-answer"),
-        `${q.answerTex}+C`
-      );
-
-      $("review-substitution").innerHTML =
-        q.substitution
-          ? `置換：\\(${q.substitution}\\)`
-          : "置換なし";
-
-      if (q.substitution && window.MathJax?.typesetPromise) {
-        await MathJax.typesetPromise([
-          $("review-substitution")
-        ]);
-      }
+      await renderMath($("review-question"), `\\int ${/^\\frac\{1\}\{(.+)\}$/.test(q.expression) ? q.expression.replace(/^\\frac\{1\}\{(.+)\}$/, "\\frac{d" + q.variable + "}{$1}") : q.expression + "\\," + "d" + q.variable}`, true);
+      await renderMath($("review-model-answer"), `${q.answerTex}+C`);
+      $("review-substitution").innerHTML = q.substitution ? `置換：\\(${q.substitution}\\)` : "置換なし";
+      if (q.substitution && window.MathJax?.typesetPromise) await MathJax.typesetPromise([$("review-substitution")]);
       const steps = $("review-steps");
       steps.innerHTML = "";
 
@@ -1958,13 +825,9 @@ updateStartAvailability();
       }
 
       if (window.MathJax?.typesetPromise) {
-        try {
-          await MathJax.typesetPromise([steps]);
-        } catch (error) {
-          console.error("Review steps MathJax error:", error);
-        }
+        try { await MathJax.typesetPromise([steps]); }
+        catch (error) { console.error("Review steps MathJax error:", error); }
       }
-
       showScreen("review-screen");
     }
 
@@ -1972,23 +835,10 @@ updateStartAvailability();
       button.addEventListener("click", () => chooseCourseLength(button.dataset.course));
     });
 
-    $("start-button").addEventListener("click", () => {
-      playSE("cursor");
-      startSelectedCourse();
-    });
-    $("solved-button").addEventListener("click", (event) => {
-      event.preventDefault();
-      playSE("cursor");
-      revealAnswer();
-    });
-    $("review-button").addEventListener("click", () => {
-      playSE("cursor");
-      openReview();
-    });
-    $("review-back-button").addEventListener("click", () => {
-      playSE("cursor");
-      showScreen("result-screen");
-    });
+    $("start-button").addEventListener("click", () => { playSE("cursor"); startSelectedCourse(); });
+    $("solved-button").addEventListener("click", event => { event.preventDefault(); playSE("cursor"); revealAnswer(); });
+    $("review-button").addEventListener("click", () => { playSE("cursor"); openReview(); });
+    $("review-back-button").addEventListener("click", () => { playSE("cursor"); showScreen("result-screen"); });
     $("retry-button").addEventListener("click", () => {
       playSE("cursor");
       clearTimer();
@@ -2008,17 +858,8 @@ updateStartAvailability();
       updateStartAvailability();
     });
 
-    document.addEventListener(
-      "pointerdown",
-      unlockAndStartBgm,
-      { once: true }
-    );
-
-    document.addEventListener(
-      "keydown",
-      unlockAndStartBgm,
-      { once: true }
-    );
+    document.addEventListener("pointerdown", unlockAndStartBgm, { once: true });
+    document.addEventListener("keydown", unlockAndStartBgm, { once: true });
 
     updateStartAvailability();
   </script>
