@@ -1372,6 +1372,16 @@
       updateStartAvailability();
     }
 
+    function getQuestionIntegralTex(question) {
+      const expression = /^\\frac\{1\}\{(.+)\}$/.test(question.expression)
+        ? question.expression.replace(
+            /^\\frac\{1\}\{(.+)\}$/,
+            "\\frac{d" + question.variable + "}{$1}"
+          )
+        : question.expression + "\\," + "d" + question.variable;
+      return `\\int ${expression}`;
+    }
+
     function createQuestionPicker() {
       const grid = $("question-number-grid");
       grid.innerHTML = "";
@@ -1392,7 +1402,7 @@
 
           renderMath(
             preview,
-            `\\int ${question.expression}\\,d${question.variable}`,
+            getQuestionIntegralTex(question),
             true
           );
           preview.classList.add("active");
@@ -1414,7 +1424,7 @@
 
           renderMath(
             preview,
-            `\\int ${question.expression}\\,d${question.variable}`,
+            getQuestionIntegralTex(question),
             true
           );
         });
